@@ -8,11 +8,12 @@
 <link rel="icon" href="data:,">
 <link href="/studio.css" rel="stylesheet">
 <script defer src="/studio.js"></script>
+<link rel="stylesheet" href="/atelier.css">
 </head>
 <body>
 <header>
  <div class="wrap bar">
-  <a class="brand" href="/" aria-label="Afterlight home"><svg width="38" height="38" viewBox="-20 -20 40 40" aria-hidden="true"><defs><path id="blade" d="M-1 -19 Q10 -19 15 -11 L3 -6 L-3 -6Z"/></defs><use href="#blade"/><use href="#blade" transform="rotate(60)"/><use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(180)"/><use href="#blade" transform="rotate(240)"/><use href="#blade" transform="rotate(300)"/></svg>Afterlight</a>
+  <a class="brand" href="/" aria-label="Afterlight home"><svg aria-hidden="true" width="43" height="42" viewBox="0 0 48 46" fill="none"><g stroke="currentColor" stroke-width="2"><circle cx="16" cy="26" r="13"/><circle cx="31" cy="26" r="13"/></g><path d="M24 0Q25 9 32 9Q25 10 24 18Q23 10 16 9Q23 9 24 0" fill="currentColor"/></svg>Afterlight</a>
   <nav aria-label="Workspace">
    <button id="studio" aria-current="page"><i data-icon="grid"></i> Studio</button>
    <a href="/live.html">Fly proof</a><button id="history"><i data-icon="clock"></i> Run history</button>
@@ -97,7 +98,8 @@
  </section>
  <div role="status" class="sr-only" id="status"></div>
 </main>
-<div class="wrap" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="outline" href="/strategy.html">Try the archive planner ↗</a><a class="outline" href="/judge/">Open judge demo ↗</a></div><footer class="wrap"><span>Afterlight</span><span class="mono">Local studio · Sample photos</span></footer>
+<footer class="studio-end"><a href="/">Afterlight</a><a href="/judge/">Album rescue</a><a href="/personal.html">Your album</a><a href="/strategy.html">Archive planner</a><a href="/watch.html">Recovery film</a></footer>
+
 <dialog id="overlay"><div class="tools"><h2 id="heading"></h2><button id="close" aria-label="Close"><i data-icon="close"></i></button></div><div id="content"></div></dialog>
 </body>
 </html>

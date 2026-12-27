@@ -61,7 +61,7 @@ class Studio(BaseHTTPRequestHandler):
                 self.end_headers()
                 return
         if re.fullmatch(
-            r"/judge/(?:index\.html|darkroom\.css|lab\.js|album\.js|CREDITS\.md|media/(?:story\.mp4|uncut\.webm|receipt\.json|album\.pdf|story\.vtt))",
+            r"/judge/(?:index\.html|darkroom\.css|lab\.js|album\.js|CREDITS\.md|media/(?:(?:vows|display|italic|body)\.woff2|story\.mp4|uncut\.webm|receipt\.json|album\.pdf|story\.vtt))",
             path,
         ):
             file = BASE / path[1:]
@@ -103,6 +103,7 @@ class Studio(BaseHTTPRequestHandler):
             "/",
             "/index.html",
             "/studio.css",
+            "/atelier.css",
             "/studio.js",
             "/live.html",
             "/watch.html",

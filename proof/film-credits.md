@@ -1,6 +1,6 @@
 # Afterlight · Competition film
 
-The opening six-page rehearsal and portrait reveal use the local Afterlight browser capture from Afterlight-live.mp4. The three-page test is a separate run on a Fly Sprite connected to Box. The film condenses waits. Two animated cards summarize the [watch events](watch/session/away.json) and [independent readback](watch/session/readback.json).
+The opening puzzle leads into stills captured from the redesigned homepage, six-page local rehearsal and three-page browser simulation. Camera moves and cuts are editorial. The recorded cloud session shows the earlier interface. The three-page test is a separate run on a Fly Sprite connected to Box. The film condenses waits. Two animated cards summarize the [watch events](watch/session/away.json) and [independent readback](watch/session/readback.json).
 
 The first Box save plays continuously at recorded speed, beginning at 00:50.80. The [original browser recording](watch/session/recording.webm) contains the entire session, including the status page while the operator was away. Browser automation clicked approval. A separate test command supplied the final renamed original. The app required approval before it wrote the album and report. The wedding story is fictional and uses [licensed photos](../sample/CREDITS.md) from separate weddings.
 

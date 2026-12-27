@@ -6,6 +6,10 @@ Can the photographer still deliver the album the couple approved? Afterlight reh
 
 A private watch session can run without the studio page open for up to 20 checks, spaced 15 seconds apart. The photographer approves the final save.
 
+[![Afterlight wedding album recovery](proof/atelier/cover.jpg)](https://gautambytes.github.io/afterlight/)
+
+[Download the offline demo](https://gautambytes.github.io/afterlight/Afterlight-judge.zip) · [View the updated studio](proof/atelier/compare.jpg)
+
 ## Start here
 
 [Competition film](proof/Afterlight-competition.mp4) · [Captions](proof/Afterlight-competition.vtt) · [Standalone demo](judge/index.html) · [Film credits](proof/film-credits.md)

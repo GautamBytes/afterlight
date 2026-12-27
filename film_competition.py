@@ -1,7 +1,6 @@
 """Render the 73-second Afterlight film from the dry voice and recorded demo."""
 import hashlib
 import json
-import math
 import subprocess
 import tempfile
 
@@ -14,24 +13,25 @@ ROOT=Path(__file__).resolve().parent
 OUT=ROOT/'proof'
 WATCH=OUT/'watch/session'
 FPS=25
-BG='#211922'
-PAPER='#fff8ed'
-EMBER='#ff794b'
+BG='#2b1526'
+PAPER='#fffaf1'
+EMBER='#ffe2a7'
 SOFT='#d8caca'
 NAME='Afterlight-competition'
 CUT=[
  (0,'Photo hunt',('cards',)),
- (11,'Lost laptop',('local',7.8,14.8)),
- (17.6,'Rehearsal',('local',15,24.1)),
- (22.8,'Restored',('local',56.2,58.5)),
+ (11,'Lost laptop',('still','cover',.05,.45)),
+ (14.4,'Studio',('still','fault',.64,.7)),
+ (17.6,'Rehearsal',('still','compare',.22,.82)),
+ (22.8,'Restored',('still','recovered',.22,.42)),
  (24.8,'Fly + Box',('fly',3.3,12.84)),
  (30.9,'Private run',('fly',16.8,22.4)),
  (36.6,'Studio closed',('log',)),
  (43.8,'Review',('fly',51,56.9)),
  (50.8,'Approval / 1x',('fly',56.9,65.7)),
  (59.6,'Readback',('check',)),
- (65.5,'The album',('local',55.85,58.45)),
- (68.9,'Afterlight',('close',)),
+ (65.5,'The album',('still','recovered',.17,.46)),
+ (68.9,'Afterlight',('still','cover',.12,.3)),
 ]
 CAPTIONS=[
  (0,"Quick!"),(.8,"Spot the mistake in this wedding album."),(3.12,"I'll give you a second."),
@@ -76,20 +76,6 @@ def plate(t,log,summary):
         label(d,(392+25*(1-p),y),line,'Arial',33)
     return im
 
-def closing(t):
-    im=Image.new('RGB',(1440,810),PAPER)
-    d=ImageDraw.Draw(im)
-    for j in range(8):
-        a=j*math.pi/4+.6*(1-ease(t/.9))
-        r=100+45*(1-ease(t/.55))
-        pts=[(720+math.cos(a+b)*rr,214+math.sin(a+b)*rr) for b,rr in [(0,r),(.71,r),(.3,r*.37),(-.45,r*.37)]]
-        d.polygon(pts,fill='#f75226')
-    label(d,(720,420+24*(1-ease(t/.8))),'Afterlight','Georgia',134,BG,'mm')
-    if t>.65:
-        label(d,(720,553+12*(1-ease((t-.65)/.5))),'Can you break it?','Georgia Italic',50,'#81361f','mm')
-    label(d,(720,723),'FLY SPRITES    /    BOX    /    HACK-MAS 2026','Courier New Bold',24,BG,'mm')
-    return im
-
 def subtitle(chap,idx,frame,total,start,end,words):
     im=Image.new('RGB',(1600,90),BG)
     d=ImageDraw.Draw(im)
@@ -113,7 +99,7 @@ def subtitle(chap,idx,frame,total,start,end,words):
             d.rounded_rectangle((x-5,y-24,x+w+5,y+23),8,EMBER)
         label(d,(x,y),word,'Arial Bold',37,BG if i==active else PAPER)
         x+=w+d.textlength(' ',font=font)
-    label(d,(1568,43),'AFTERLIGHT','Georgia Bold',21,SOFT,'rm')
+    label(d,(1568,43),'RECORDED  /  FLY + BOX' if 620<=frame<1490 else 'Afterlight','Arial Bold' if 620<=frame<1490 else 'Georgia Italic',16 if 620<=frame<1490 else 27,SOFT,'rm')
     d.rectangle((0,86,1600*(frame+1)/total,90),EMBER)
     return im
 
@@ -169,25 +155,28 @@ def render(tmp):
             finish(proc)
             inputs+=['-i',str(file)]
             filters=''
-        elif label in ('cards','close'):
+        elif label=='cards':
             file=tmp/f'{label}.mp4'
             proc=pipe(file,1440,810)
-            scene=cards if label=='cards' else closing
             for k in range(n):
-                proc.stdin.write(scene(k/25).tobytes())
+                proc.stdin.write(cards(k/25).tobytes())
             finish(proc)
             inputs+=['-i',str(file)]
             filters=''
+        elif label=='still':
+            _,shot,x,y=src
+            inputs+=['-i',str(OUT/'atelier'/f'{shot}.jpg')]
+            zoom=.19 if shot=='compare' else .075
+            filters=(f"scale=4320:2430,zoompan=z='1+{zoom}*(1-cos(PI*on/{n}))/2':"
+                     f"x='(iw-iw/zoom)*{x}':y='(ih-ih/zoom)*{y}':d={n}:s=1440x810:fps=25,")
         else:
             _,start,end=src
-            file=OUT/'Afterlight-live.mp4' if label=='local' else WATCH/'recording.webm'
-            inputs+=['-ss',f'{start:.3f}','-t',f'{end-start:.3f}','-i',str(file)]
-            filters='crop=1728:972:96:0,scale=1440:810,' if label=='local' else ''
-            speed=1 if i==8 else (n/25)/(end-start)
-            filters+=f'setpts=(PTS-STARTPTS)*{speed:.9f},'
+            inputs+=['-ss',f'{start:.3f}','-t',f'{end-start:.3f}','-i',str(WATCH/'recording.webm')]
+            speed=(n/FPS)/(end-start)
+            filters=f'setpts=(PTS-STARTPTS)*{speed:.9f},'
         cmds.append(f'[{i}:v]{filters}fps=25,tpad=stop_mode=clone:stop_duration=1,trim=end_frame={n},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[c{i}]')
     m=len(chapters)
-    cmds.append(''.join(f'[c{i}]' for i in range(m))+f'concat=n={m}:v=1:a=0,pad=1600:810:80:0:color=0x211922[top]')
+    cmds.append(''.join(f'[c{i}]' for i in range(m))+f'concat=n={m}:v=1:a=0,pad=1600:810:80:0:color=0x2b1526[top]')
     cmds.append(f'[top][{m}:v]vstack=inputs=2:shortest=1,scale=1920:1080:flags=lanczos,format=yuv420p[v]')
     subprocess.run(['ffmpeg','-v','error','-y',*inputs,'-i',str(tmp/'sub.mp4'),'-i',str(tmp/'narration.wav'),'-filter_complex',';'.join(cmds),'-map','[v]','-map',f'{m+1}:a','-c:v','libx264','-preset','veryfast','-crf','15','-c:a','aac','-b:a','160k','-movflags','+faststart','-t',str(frames/25),str(OUT/f'{NAME}.mp4')],check=True)
     print('Seconds',frames/25)
