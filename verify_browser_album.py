@@ -27,7 +27,15 @@ with sync_playwright() as pw:
     im=page.render(scale=1).to_pil()
     assert im.convert('L').getextrema()[0]<128
    doc.close()
-  q('demo').click()
+  # A layout change while JPEG decoding is pending must restart the sample.
+  p.evaluate('''() => {
+    document.getElementById("real-demo").click();
+    const layout = document.getElementById("real-layout");
+    for (const choice of ["square", "pair"]) {
+      layout.value = choice;
+      layout.dispatchEvent(new Event("change"));
+    }
+  }''')
   check(2,(768,480))
   assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
   q('album').screenshot(path='proof/album-local-'+str(w)+'.png')

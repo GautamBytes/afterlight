@@ -197,6 +197,8 @@
   function demo() {
     const layout = field('layout').value;
     perform(async token=>{
+      sample = true;
+      announce("Building sample…","You can change the layout while the photos load.");
       const files = originals.map((bytes,i)=>new File([bytes],['table.jpg','renamed-714.jpg','flowers.jpg'][i],{type:'image/jpeg'}));
       const data = await approve(files,layout);
       if (token !== generation) return;
