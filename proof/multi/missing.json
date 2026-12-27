@@ -1,0 +1,119 @@
+{
+  "phase": "blocked",
+  "message": "5/6 verified. Waiting for missing originals.",
+  "active": true,
+  "checks": 1,
+  "remaining": 19,
+  "run": "ea2eea55a0984ff1b330eeda82e84a2f",
+  "total": 6,
+  "matched": 5,
+  "downloaded": 5,
+  "pages": [
+    {
+      "title": "The bride and groom together outdoors in a wedding portrait",
+      "verified": true,
+      "before": "/desk-files/ea2eea55a0984ff1b330eeda82e84a2f/b0.jpg",
+      "after": "/desk-files/ea2eea55a0984ff1b330eeda82e84a2f/a0.jpg",
+      "decision": "Approved source retained."
+    },
+    {
+      "title": "The wedding rings and engagement jewelry",
+      "verified": true,
+      "before": "/desk-files/ea2eea55a0984ff1b330eeda82e84a2f/b1.jpg",
+      "after": "/desk-files/ea2eea55a0984ff1b330eeda82e84a2f/a1.jpg",
+      "decision": "Approved source retained."
+    },
+    {
+      "title": "A bridal bouquet of flowers",
+      "verified": true,
+      "before": "/desk-files/ea2eea55a0984ff1b330eeda82e84a2f/b2.jpg",
+      "after": "/desk-files/ea2eea55a0984ff1b330eeda82e84a2f/a2.jpg",
+      "decision": "Approved source retained."
+    },
+    {
+      "title": "Exchanging wedding vows at the ceremony",
+      "verified": true,
+      "before": "/desk-files/ea2eea55a0984ff1b330eeda82e84a2f/b3.jpg",
+      "after": "/desk-files/ea2eea55a0984ff1b330eeda82e84a2f/a3.jpg",
+      "decision": "Approved source retained."
+    },
+    {
+      "title": "Reception venue and wedding dinner setting",
+      "verified": true,
+      "before": "/desk-files/ea2eea55a0984ff1b330eeda82e84a2f/b4.jpg",
+      "after": "/desk-files/ea2eea55a0984ff1b330eeda82e84a2f/a4.jpg",
+      "decision": "Approved source retained."
+    },
+    {
+      "title": "Wedding cake dessert",
+      "verified": false,
+      "before": "/desk-files/ea2eea55a0984ff1b330eeda82e84a2f/b5.jpg",
+      "after": null,
+      "decision": "No approved replacement found."
+    }
+  ],
+  "events": [
+    "Reference loaded. Monitoring on the Sprite.",
+    "Initial inventory.",
+    "Archive 1 \u00b7 4 accepted, 0 rejected. At least 2 archives are needed.",
+    "Archive 2 \u00b7 1 accepted, 0 rejected. One archive can fill the available gaps.",
+    "Fetched 5 original(s). Rechecked all 6 pages.",
+    "5/6 verified. Waiting for missing originals."
+  ],
+  "notePolicy": "clear",
+  "explanation": "Inspection request. MiniLM suggests page 6 from its caption. All pages still need verification.",
+  "receipt": null,
+  "pdf": null,
+  "route": {
+    "priority": 6,
+    "priorityReason": "MiniLM matched the note to page 6.",
+    "trace": [
+      {
+        "source": "Archive 1",
+        "reason": "At least 2 archives are needed.",
+        "accepted": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "rejected": []
+      },
+      {
+        "source": "Archive 2",
+        "reason": "One archive can fill the available gaps.",
+        "accepted": [
+          5
+        ],
+        "rejected": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Archive 1",
+        "pages": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "name": "Archive 2",
+        "pages": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "name": "Archive 3",
+        "pages": [
+          1,
+          2,
+          5
+        ]
+      }
+    ]
+  }
+}

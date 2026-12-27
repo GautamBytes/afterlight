@@ -1,0 +1,11 @@
+missing blocked 5 5 ['Archive 1', 'Archive 2']
+Refusal confirmed 409
+2 6 verified 218217 existing False
+arrived queued 6 6 ['Archive 2']
+3 6 verified 218217 existing False
+Refusal confirmed 409
+dessert queued 6 6 ['Archive 2', 'Archive 1']
+jewelry queued 6 6 ['Archive 1', 'Archive 2']
+saved saved 6 6 ['Archive 1', 'Archive 2']
+readback None None None []
+BOX READBACK 6/6

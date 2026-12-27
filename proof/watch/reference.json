@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Frame 01",
+    "sha256": "a04b14c33a76786216f90f3e71e0021bdd858aff872f4444624c0e1cabe19088",
+    "boxSha1": "dbf0bb33b01bcf077bfab202449ce15b291344a6",
+    "pixels": "d9ad4b5f21ab2bbf296f128a61d32fa13f816eaada427cd0621d6b88488bc5ee",
+    "render": "0b7de97c711226f385e76215f8fbe3b53f284e7672e91945b03e64dca0a2ec8a",
+    "file": "01.Table.jpg",
+    "caption": "01.Table",
+    "allowPixels": false
+  },
+  {
+    "title": "Frame 02",
+    "sha256": "3bf9732f1fb491b42f0dc0e4e3c37118f5c801786ecf2b1cab41f8541443ac46",
+    "boxSha1": "c62c5ab592af5f7b18831def5cb603b2c9b55823",
+    "pixels": "3c40e8eff9c545acc6d7433e3a35de68b9551f0c74188ad6336d3279f1b11f76",
+    "render": "e7aea171c47565c24db4108baf4181f5cafbbc8c3fd242e68809843eefbc9649",
+    "file": "02.Portrait.jpg",
+    "caption": "02.Portrait",
+    "allowPixels": false
+  },
+  {
+    "title": "Frame 03",
+    "sha256": "359de0db73f7f0a6098812ba1a3ae164d999ee9087b568c552422c71fbb3d266",
+    "boxSha1": "b5b389d7a594053410c645755893d5be33f743be",
+    "pixels": "6beab94bc6eac96595ceea9232b08835392824fd52e2c9e59949547623f0b558",
+    "render": "bb92db55e848bec4acac1c49aae8512fa31daa98ae92c66b22fdb97caf69ced7",
+    "file": "03.Flowers.jpg",
+    "caption": "03.Flowers",
+    "allowPixels": false
+  }
+]

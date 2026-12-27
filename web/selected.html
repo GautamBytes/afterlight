@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Afterlight · The missing portrait</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f6ef;color:#271f28;font:16px/1.5 system-ui}main{max-width:1100px;margin:auto;padding:18px 5% 55px}header,.tools,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #d5cec3;padding-bottom:15px}b{font:700 26px Georgia}h1,h2{font:normal clamp(32px,5vw,64px)/1.05 Georgia;margin:30px 0 12px;letter-spacing:-.04em}h2{font-size:32px}p{max-width:72ch}small,figcaption{font:bold 12px monospace;letter-spacing:.06em;text-transform:uppercase}article{display:grid;grid-template-columns:1fr 1fr;gap:2%}figure{margin:0;padding:14px;background:#27202a;color:white;border-radius:15px}img{width:100%;display:block;margin-top:12px}button,a{font:inherit;font-weight:600;color:inherit}button{border:1px solid #bcb2a7;border-radius:24px;padding:8px 16px;cursor:pointer;background:none}button[aria-pressed=true]{background:#ff6139;border-color:transparent;color:#211a1e}nav{margin:18px 0;gap:6px}section{background:#eee7da;padding:18px;border-radius:12px}section h2{margin:0}#verdict{font-weight:bold}li{margin:12px 0}input{max-width:100%}a{text-underline-offset:4px}.good{color:#226149}.warn{color:#ad3410}@media(max-width:600px){figure{padding:6px}figcaption{font-size:10px}button{padding:6px 13px}}
+main{max-width:1200px}.case{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:28px;margin:32px 0}.case h1{margin:0}.ledger{background:#292029;color:#fff9ed;padding:26px;border-radius:20px}.ledger b{display:block;font:46px Georgia;color:#ff8a58;letter-spacing:-.04em}.roll{display:flex;gap:6px;align-items:stretch;margin:16px 0}.roll div{position:relative;flex:1;min-width:0;opacity:.64;border-radius:5px;overflow:hidden}.roll div:first-child{opacity:1;box-shadow:0 0 0 3px coral}.roll img{margin:0;width:100%;aspect-ratio:.74;object-fit:cover}.roll span{display:block;font:11px monospace;text-align:center;line-height:2;background:#151015;color:white}.roll div:first-child span{color:#ff9666}.ledger p{font-size:14px;margin-bottom:6px}.ledger small{color:#f6c9b4}.ledger a{font-size:13px}.ledger div:first-child img{animation:pull .6s ease-out}@keyframes pull{from{opacity:.1;transform:translateY(8px)}}figure{display:grid;grid-template-rows:auto 1fr;justify-items:center}figure img{max-height:425px;object-fit:contain}header a{text-decoration:none;font:700 28px Georgia}.tools{gap:18px}.tools a{color:#9c3516}#check{font-size:20px;font-weight:600}.checkarea{border:1px solid #d7c6b5;background:#fffcf6}.checkarea p{max-width:none}input::file-selector-button{background:#271f28;color:white;border:none;border-radius:22px;padding:12px 18px;cursor:pointer;margin-right:14px}nav button{min-height:42px}.filelinks{margin-top:16px}#date{color:#675b52}details{padding:15px 0}summary{cursor:pointer;font-weight:600}#verify{scroll-margin-top:22px}@media(max-width:760px){.case{grid-template-columns:1fr;gap:8px}main{padding:15px}.ledger{padding:16px}.ledger b{font-size:34px}.roll{gap:4px}.roll span{font-size:10px}#tabs button{flex:1;padding:6px 8px}article,figure{min-width:0}small{letter-spacing:0}header{gap:3px}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style><main>
+<header><a href="/" id="home">✺ Afterlight</a><small>Recorded run · Fly Sprite + Box</small></header>
+<div class="case"><div><h1>The PDF opened.<br>The portrait was gone.</h1>
+<p>The couple approved six photos. A second copy of the rings took the place of their portrait. We left the correct file off the Sprite, then let Afterlight search a dedicated Box folder and rebuild the album.</p><a href="#verify">Test the two files ↓</a></div>
+<div class="ledger"><small id="utc"></small><b id="count"></b><div class="roll" id="roll"></div><p id="bytes"></p><a href="selective.json">Inspect the transfer receipt</a></div></div>
+<nav id="tabs" aria-label="Choose page"></nav>
+<article><figure><figcaption id="bad"></figcaption><img id="a" alt="Before recovery"></figure><figure><figcaption id="good"></figcaption><img id="b" alt="After recovery"></figure></article>
+<p id="verdict" aria-live="polite"></p>
+<div class="tools"><a href="before.pdf" download>Original PDF</a><a href="after.pdf" download>Recovered PDF</a><a href="report.json">Run report</a></div>
+<h2 id="verify">Check the files yourself</h2>
+<section class="checkarea"><p>Choose either downloaded PDF or an original sample JPEG. Change one byte and try again. Your browser checks the exact file against the recorded fingerprints. Files stay on this device.</p><div class="tools" style="margin:12px 0"><a href="before.pdf" download>Test damaged file ↓</a><a href="after.pdf" download>Test recovered file ↓</a></div>
+<input id="candidate" type="file" aria-label="Check a file"><p role="status" id="check"></p></section>
+<h2>When the right decision is to stop</h2>
+<p>Two versions of the rings produced the same visible page. One had different file metadata. A separate strict approval required the exact original, so the agent skipped all six files and withheld the delivery. <a href="strict.json">Inspect the refusal</a>.</p>
+<p>With an intact five-photo set, the agent verified every page without downloading anything.</p>
+<h2>Three randomized tests</h2>
+<p id="date"></p><ul id="trials"></ul>
+<p>In a separate run, the agent fetched six files from Box. It changed temporary copies and randomized the affected page in each case. For the refusal test, the approved file was excluded from the candidate set. The source archive stayed intact. <a href="receipt.json">Trial record</a>.</p>
+<small>Demonstration album · Licensed photographs from separate weddings</small>
+</main>
+<script>
+const data=__EVIDENCE__;
+const get=id=>document.getElementById(id);
+if(location.protocol==='file:')get('home').removeAttribute('href');
+get('count').textContent=data.transfer.listed+' checked. '+data.transfer.downloaded+' downloaded.';
+get('utc').textContent='Box → Fly Sprite · '+data.utc.slice(0,10);
+get('bytes').textContent=data.transfer.bytes.toLocaleString('en-US')+' JPEG bytes downloaded. '+data.transfer.avoidedBytes.toLocaleString('en-US')+' skipped. Excludes API metadata.';
+data.pages.forEach((p,i)=>{const tile=document.createElement('div'),img=new Image(),label=document.createElement('span');img.src=p.after;img.alt=p.title;label.textContent=p.location==='Box'?'Fetched':'Kept';tile.append(img,label);get('roll').append(tile)});
+const show=i=>{
+ const p=data.pages[i];get('a').src=p.before;get('b').src=p.after;
+ get('bad').textContent='Before · '+(p.expected===p.observed?'matched':'wrong photo');
+ get('good').textContent='After · '+(p.verified?'verified':'blocked');
+ get('verdict').textContent=p.title+' · '+p.decision;
+ [...get('tabs').children].forEach((btn,k)=>btn.setAttribute('aria-pressed',String(i===k)));
+};
+data.pages.forEach((p,i)=>{let btn=document.createElement('button');btn.textContent='0'+(i+1);btn.onclick=()=>show(i);get('tabs').append(btn)});show(0);
+get('date').textContent=data.date+' UTC · '+data.trials.length+' recorded cases';
+for(const t of data.trials){
+ const li=document.createElement('li'),a=document.createElement('a');
+ a.href=t.case+'.json';a.textContent={'same-name':'Same filename, wrong photo','old-edit':'Outdated edit','no-source':'Original unavailable'}[t.case];
+ li.append(a,' · Page '+t.page+' · '+t.matches+'/6 verified · '+t.result);get('trials').append(li);
+}
+get('candidate').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ const out=get('check');out.className='warn';
+ if(file.size>16000000){out.textContent='Choose a file below 16 MB.';return}
+ try{
+ const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer()))].map(n=>n.toString(16).padStart(2,'0')).join('');
+ if(file!==e.target.files[0])return;
+ const ix=data.pages.findIndex(p=>p.expected===hash);
+ const ok=hash===data.pdf.after||ix>=0;
+ out.textContent=ix>=0?'Approved source for page '+(ix+1):hash===data.pdf.after?'Verified recovered PDF · 6/6':hash===data.pdf.before?'Damaged PDF · 5/6. Withhold delivery.':'Unknown file. Withhold delivery.';
+ out.className=ok?'good':'warn';
+ }catch{out.textContent='File verification unavailable. Open in a secure browser context.'}
+};
+</script></html>

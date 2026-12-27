@@ -1,0 +1,44 @@
+{
+  "phase": "blocked",
+  "message": "2/3 verified. Waiting for missing originals.",
+  "active": true,
+  "checks": 1,
+  "remaining": 19,
+  "run": "520630035fc345c3b5e20066878f1cfc",
+  "total": 3,
+  "matched": 2,
+  "downloaded": 2,
+  "pages": [
+    {
+      "title": "01.Table",
+      "verified": true,
+      "before": "/desk-files/520630035fc345c3b5e20066878f1cfc/b0.jpg",
+      "after": "/desk-files/520630035fc345c3b5e20066878f1cfc/a0.jpg",
+      "decision": "Approved source retained."
+    },
+    {
+      "title": "02.Portrait",
+      "verified": true,
+      "before": "/desk-files/520630035fc345c3b5e20066878f1cfc/b1.jpg",
+      "after": "/desk-files/520630035fc345c3b5e20066878f1cfc/a1.jpg",
+      "decision": "Approved source retained."
+    },
+    {
+      "title": "03.Flowers",
+      "verified": false,
+      "before": "/desk-files/520630035fc345c3b5e20066878f1cfc/b2.jpg",
+      "after": null,
+      "decision": "No approved replacement found."
+    }
+  ],
+  "events": [
+    "Reference loaded. Monitoring on the Sprite.",
+    "Initial inventory.",
+    "Fetched 2 original(s). Rechecked all 3 pages.",
+    "2/3 verified. Waiting for missing originals."
+  ],
+  "notePolicy": "clear",
+  "explanation": "Inspection request. MiniLM suggests page 3 from its caption. All pages still need verification.",
+  "receipt": null,
+  "pdf": null
+}

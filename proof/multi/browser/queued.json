@@ -1,0 +1,122 @@
+{
+  "phase": "queued",
+  "message": "All pages match. Waiting for human approval.",
+  "active": true,
+  "checks": 1,
+  "remaining": 15,
+  "run": "6dbe0707583147898c7a091a9aa17be5",
+  "total": 6,
+  "matched": 6,
+  "downloaded": 6,
+  "pages": [
+    {
+      "title": "The bride and groom together outdoors in a wedding portrait",
+      "verified": true,
+      "before": "/desk-files/6dbe0707583147898c7a091a9aa17be5/b0.jpg",
+      "after": "/desk-files/6dbe0707583147898c7a091a9aa17be5/a0.jpg",
+      "decision": "Approved source retained."
+    },
+    {
+      "title": "The wedding rings and engagement jewelry",
+      "verified": true,
+      "before": "/desk-files/6dbe0707583147898c7a091a9aa17be5/b1.jpg",
+      "after": "/desk-files/6dbe0707583147898c7a091a9aa17be5/a1.jpg",
+      "decision": "Approved source retained."
+    },
+    {
+      "title": "A bridal bouquet of flowers",
+      "verified": true,
+      "before": "/desk-files/6dbe0707583147898c7a091a9aa17be5/b2.jpg",
+      "after": "/desk-files/6dbe0707583147898c7a091a9aa17be5/a2.jpg",
+      "decision": "Approved source retained."
+    },
+    {
+      "title": "Exchanging wedding vows at the ceremony",
+      "verified": true,
+      "before": "/desk-files/6dbe0707583147898c7a091a9aa17be5/b3.jpg",
+      "after": "/desk-files/6dbe0707583147898c7a091a9aa17be5/a3.jpg",
+      "decision": "Approved source retained."
+    },
+    {
+      "title": "Reception venue and wedding dinner setting",
+      "verified": true,
+      "before": "/desk-files/6dbe0707583147898c7a091a9aa17be5/b4.jpg",
+      "after": "/desk-files/6dbe0707583147898c7a091a9aa17be5/a4.jpg",
+      "decision": "Approved source retained."
+    },
+    {
+      "title": "Wedding cake dessert",
+      "verified": true,
+      "before": "/desk-files/6dbe0707583147898c7a091a9aa17be5/b5.jpg",
+      "after": "/desk-files/6dbe0707583147898c7a091a9aa17be5/a5.jpg",
+      "decision": "Approved source retained."
+    }
+  ],
+  "events": [
+    "Reference loaded. Monitoring on the Sprite.",
+    "Initial inventory.",
+    "Archive 2 \u00b7 4 accepted, 0 rejected. At least 2 archives are needed. Start with requested page 6.",
+    "Archive 1 \u00b7 2 accepted, 0 rejected. One archive can fill the available gaps.",
+    "Fetched 6 original(s). Rechecked all 6 pages.",
+    "All pages match. Waiting for human approval."
+  ],
+  "notePolicy": "clear",
+  "explanation": "Inspection request. MiniLM suggests page 6 from its caption. All pages still need verification.",
+  "receipt": null,
+  "pdf": "/desk-files/6dbe0707583147898c7a091a9aa17be5/after.pdf",
+  "route": {
+    "priority": 6,
+    "priorityReason": "MiniLM matched the note to page 6.",
+    "trace": [
+      {
+        "source": "Archive 2",
+        "reason": "At least 2 archives are needed. Start with requested page 6.",
+        "accepted": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "rejected": []
+      },
+      {
+        "source": "Archive 1",
+        "reason": "One archive can fill the available gaps.",
+        "accepted": [
+          1,
+          2
+        ],
+        "rejected": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Archive 1",
+        "pages": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "name": "Archive 2",
+        "pages": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "name": "Archive 3",
+        "pages": [
+          1,
+          2,
+          5,
+          6
+        ]
+      }
+    ]
+  }
+}

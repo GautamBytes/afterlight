@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afterlight · Archive watch</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/desk.css">
+<script defer src="/desk.js"></script>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="/"><svg aria-hidden="true" width="34" height="34" viewBox="-20 -20 40 40"><defs><path id="blade" d="M-1 -19 Q10 -19 15 -11 L3 -6 L-3 -6Z"/></defs><use href="#blade"/><use href="#blade" transform="rotate(60)"/><use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(180)"/><use href="#blade" transform="rotate(240)"/><use href="#blade" transform="rotate(300)"/></svg>Afterlight</a>
+<span class="tag"><i id="light"></i><span id="signal">Connecting</span></span>
+</div></header>
+<main>
+<div class="headline"><div><small>Private album &nbsp; / &nbsp; Fly Sprite + Box</small><h1>Archive watch</h1></div>
+<p>Watch your private Box folder for approved photos.<br>Review the rebuilt album before anything is saved.</p></div>
+<p role="alert" id="error" hidden></p>
+<div class="layout">
+<form id="setup" class="panel">
+<small>01 &nbsp; / &nbsp; Approved album</small>
+<h2>Your reference</h2>
+<p>Use the JSON you saved from Afterlight’s personal album tool. Pick only a reference you trust.</p>
+<label class="pick">
+<input type="file" id="manifest" accept=".json,application/json" aria-label="Approval reference JSON">
+<svg width="28" height="28" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><path d="M3 12V5h7l2 2h9v12H3Z M12 17v-6m-3 3 3-3 3 3"/></svg>
+<span id="file">Choose approval JSON</span>
+</label>
+<label class="label" for="note">Client note <span>Optional</span></label>
+<textarea maxlength="450" id="note" rows="3" placeholder="Check the portrait first."></textarea>
+<label id="review" hidden><input id="reviewed" type="checkbox">I have reviewed this exact instruction and confirmed the client permits this proof.</label>
+<button id="start" class="primary" disabled>Start watch</button>
+<button id="stop" type="button" hidden>Stop watch</button>
+<p class="meta">The reference and note go to your configured Sprite. Originals stay in Box.</p>
+</form>
+<section class="viewer">
+<div class="row"><small>02 &nbsp; / &nbsp; Page proof</small><a id="pdf" target="_blank" rel="noopener" hidden>Open PDF ↗</a></div>
+<div class="frame">
+<div id="empty"><svg width="82" height="76" viewBox="0 0 82 76" aria-hidden="true"><g stroke="currentColor" fill="none" stroke-width="1.6"><path d="M21 61 7 54 29 7l14 7"/><rect x="26" y="13" width="44" height="55" rx="3" transform="rotate(9 48 40)"/><g transform="rotate(9 48 40)"><circle cx="42" cy="29" r="4"/><path d="M31 52 43 40l7 6 6-10 9 12M31 57h34"/></g></g></svg><h2 id="emptyTitle">Waiting for a reference</h2><p id="emptyHint">Verified pages will appear here.</p></div>
+<img id="image" alt="" hidden>
+</div>
+<div class="row"><strong id="title">Contact sheet</strong><small id="page"></small></div>
+<div id="strip" aria-label="Page selection"></div>
+<p id="decision">No proof yet. You decide when to save.</p>
+</section>
+<section class="panel activity">
+<small>03 &nbsp; / &nbsp; Delivery</small>
+<div role="status"><h2 id="phase">Connecting</h2><p id="message">Checking the studio session.</p></div>
+<div class="stats">
+<div><strong id="matched">–</strong>Verified</div><div><strong id="downloaded">–</strong>Fetched</div><div><strong id="checks">–</strong>Checks</div>
+</div>
+<p id="explanation" hidden></p>
+<div class="row"><small>Watch log</small><span id="budget"></span></div>
+<ol id="events" tabindex="0" aria-label="Watch log"></ol>
+<button id="save" class="primary" type="button" disabled>Approve &amp; save to Box</button>
+<p id="footnote" class="meta">Only your approval saves the verified PDF and report in the private delivery folder.</p>
+</section>
+</div>
+</main>
+</body></html>

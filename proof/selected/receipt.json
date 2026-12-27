@@ -1,0 +1,34 @@
+{
+  "utc": "2026-12-27T05:59:20.379077+00:00",
+  "connector": "Box",
+  "downloads": 6,
+  "transfer": {
+    "listed": 6,
+    "selected": 6,
+    "skipped": 0,
+    "downloaded": 6,
+    "bytes": 1198778,
+    "avoidedBytes": 0,
+    "retries": 0
+  },
+  "trials": [
+    {
+      "case": "same-name",
+      "page": 3,
+      "result": "restored",
+      "matches": 6
+    },
+    {
+      "case": "old-edit",
+      "page": 2,
+      "result": "restored",
+      "matches": 6
+    },
+    {
+      "case": "no-source",
+      "page": 5,
+      "result": "blocked",
+      "matches": 5
+    }
+  ]
+}

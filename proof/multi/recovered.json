@@ -1,0 +1,52 @@
+{
+  "hold": false,
+  "notePolicy": "clear",
+  "noteReviewed": false,
+  "pages": [
+    {
+      "approvedSha256": "3bf9732f1fb491b42f0dc0e4e3c37118f5c801786ecf2b1cab41f8541443ac46",
+      "basis": "bytes",
+      "page": 1,
+      "render": "889e57d7ba67eb0d0a7eea8f37086dc3c380c4e9db136c5ed9ddc831b1688cfb",
+      "verified": true
+    },
+    {
+      "approvedSha256": "48f286c495745c0de5c0055a380d3a894c77d918ff127394e71ac51421ca8281",
+      "basis": "bytes",
+      "page": 2,
+      "render": "a3594b89c0ac86c64184ea9417a59b54cb2237f02fa9df5059f01cbff8e4ad00",
+      "verified": true
+    },
+    {
+      "approvedSha256": "359de0db73f7f0a6098812ba1a3ae164d999ee9087b568c552422c71fbb3d266",
+      "basis": "bytes",
+      "page": 3,
+      "render": "8d930425fb4e91ef82f4b41455c9d82ece679f5b57898ddc3b9a9243105ca3da",
+      "verified": true
+    },
+    {
+      "approvedSha256": "c97c8f2c612df1a346fa9193a5baa243bf36defa483883436c9b1177e4762abd",
+      "basis": "bytes",
+      "page": 4,
+      "render": "2b2399ea11cffb117b74e59600a1509cc4adffb9a6f6cd9a64cd651f77292a79",
+      "verified": true
+    },
+    {
+      "approvedSha256": "a04b14c33a76786216f90f3e71e0021bdd858aff872f4444624c0e1cabe19088",
+      "basis": "bytes",
+      "page": 5,
+      "render": "b1ecea5a0e7c9532a8b4dd4191062def6aee167ea559553f246b9179b672ffee",
+      "verified": true
+    },
+    {
+      "approvedSha256": "d774333e81de32af8fd578939eff7b246ba7acb0b2b72b99c2590afdd4c1306f",
+      "basis": "bytes",
+      "page": 6,
+      "render": "81bfa3191144277b8c5709fec25d446219e2ffcf7b118d55c1eac1ae7dc60885",
+      "verified": true
+    }
+  ],
+  "pdfSha256": "f5a714e4628a9167ca719a5f45ce1dd61cf5aa2096cf3ce2e3458934c0edb646",
+  "status": "verified",
+  "verifiedPages": 6
+}

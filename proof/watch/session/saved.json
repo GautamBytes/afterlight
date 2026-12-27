@@ -1,0 +1,62 @@
+{
+  "phase": "saved",
+  "message": "Saved to Box",
+  "active": false,
+  "checks": 4,
+  "remaining": 16,
+  "run": "7f0065844e1e4d9c89e81510e64884d1",
+  "total": 3,
+  "matched": 3,
+  "downloaded": 3,
+  "pages": [
+    {
+      "title": "01.Table",
+      "verified": true,
+      "before": "/desk-files/7f0065844e1e4d9c89e81510e64884d1/b0.jpg",
+      "after": "/desk-files/7f0065844e1e4d9c89e81510e64884d1/a0.jpg",
+      "decision": "Approved source retained."
+    },
+    {
+      "title": "02.Portrait",
+      "verified": true,
+      "before": "/desk-files/7f0065844e1e4d9c89e81510e64884d1/b1.jpg",
+      "after": "/desk-files/7f0065844e1e4d9c89e81510e64884d1/a1.jpg",
+      "decision": "Approved source retained."
+    },
+    {
+      "title": "03.Flowers",
+      "verified": true,
+      "before": "/desk-files/7f0065844e1e4d9c89e81510e64884d1/b2.jpg",
+      "after": "/desk-files/7f0065844e1e4d9c89e81510e64884d1/a2.jpg",
+      "decision": "Approved source retained."
+    }
+  ],
+  "events": [
+    "Reference loaded. Monitoring on the Sprite.",
+    "Initial inventory.",
+    "Fetched 2 original(s). Rechecked all 3 pages.",
+    "2/3 verified. Waiting for missing originals.",
+    "Box changed. Previous approval queue invalidated.",
+    "Fetched 1 original(s). Rechecked all 3 pages.",
+    "All pages match. Waiting for human approval.",
+    "Private PDF and report verified in Box."
+  ],
+  "notePolicy": "clear",
+  "explanation": "Inspection request. MiniLM suggests page 3 from its caption. All pages still need verification.",
+  "receipt": {
+    "verified": true,
+    "files": [
+      {
+        "sha256": "81dfbdb66cc0d9172ed0e31f2d0c0a649657ddc0f34adf17901d4452262f00cf",
+        "size": 3757912,
+        "reused": false
+      },
+      {
+        "sha256": "4fe026ad1c4ef9df4744ecd495d2eb1b1702fc6af23daeaa2e114915760391ba",
+        "size": 974,
+        "reused": false
+      }
+    ]
+  },
+  "pdf": "/desk-files/7f0065844e1e4d9c89e81510e64884d1/after.pdf"
+}

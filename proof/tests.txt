@@ -1,0 +1,79 @@
+test_first_delivery (test_albumwatch.LiveEvidence.test_first_delivery) ... ok
+test_expiry (test_albumwatch.TestDesk.test_expiry) ... ok
+test_repair (test_albumwatch.TestDesk.test_repair) ... ok
+test_review (test_albumwatch.TestDesk.test_review) ... ok
+test_corrupt_metadata_aborts_before_download (test_box.BoxTests.test_corrupt_metadata_aborts_before_download) ... ok
+test_demo_recovers_one_missing_original_from_six_with_two_gets (test_box.BoxTests.test_demo_recovers_one_missing_original_from_six_with_two_gets) ... ok
+test_excessive_retry_after_stops_without_retry (test_box.BoxTests.test_excessive_retry_after_stops_without_retry) ... ok
+test_failure_closes_batch_and_preserves_privacy (test_box.BoxTests.test_failure_closes_batch_and_preserves_privacy) ... ok
+test_gateway_timeout_recovers_once (test_box.BoxTests.test_gateway_timeout_recovers_once) ... ok
+test_invalid_filter_avoids_discovery (test_box.BoxTests.test_invalid_filter_avoids_discovery) ... ok
+test_no_matching_metadata_does_not_download_unrelated_data (test_box.BoxTests.test_no_matching_metadata_does_not_download_unrelated_data) ... ok
+test_no_wanted_files_skips_discovery (test_box.BoxTests.test_no_wanted_files_skips_discovery) ... ok
+test_offline_box_rehearsal (test_box.BoxTests.test_offline_box_rehearsal) ... same-name 1 restored
+old-edit 6 restored
+no-source 5 blocked
+ok
+test_only_wanted_bodies_are_downloaded (test_box.BoxTests.test_only_wanted_bodies_are_downloaded) ... ok
+test_preserves_existing_destination (test_box.BoxTests.test_preserves_existing_destination) ... ok
+test_privacy_and_partial_batches (test_box.BoxTests.test_privacy_and_partial_batches) ... ok
+test_repeated_page_marker_aborts_before_download (test_box.BoxTests.test_repeated_page_marker_aborts_before_download) ... ok
+test_restricted_or_foreign_gateway (test_box.BoxTests.test_restricted_or_foreign_gateway) ... ok
+test_retry_budget_covers_entire_batch (test_box.BoxTests.test_retry_budget_covers_entire_batch) ... ok
+test_retry_never_overruns_remaining_budget (test_box.BoxTests.test_retry_never_overruns_remaining_budget) ... ok
+test_throttled_listing_and_interrupted_download (test_box.BoxTests.test_throttled_listing_and_interrupted_download) ... ok
+test_two_pages_and_box_redirect (test_box.BoxTests.test_two_pages_and_box_redirect) ... ok
+test_unsafe_ids (test_box.BoxTests.test_unsafe_ids) ... ok
+test_unsafe_redirects (test_box.BoxTests.test_unsafe_redirects) ... ok
+test_untrusted_metadata_and_boundaries (test_box.BoxTests.test_untrusted_metadata_and_boundaries) ... ok
+test_cli_rehearsal (test_delivery.Deliveries.test_cli_rehearsal) ... ok
+test_real_receipts (test_delivery.Deliveries.test_real_receipts) ... ok
+test_semantic (test_delivery.Deliveries.test_semantic) ... ok
+test_blocked_or_malformed_never_connects (test_delivery_box.DeliveryTests.test_blocked_or_malformed_never_connects) ... ok
+test_mismatched_existing_report_never_overwrites (test_delivery_box.DeliveryTests.test_mismatched_existing_report_never_overwrites) ... ok
+test_shared_or_unscoped_folder (test_delivery_box.DeliveryTests.test_shared_or_unscoped_folder) ... ok
+test_tampered_render_with_updated_hash (test_delivery_box.DeliveryTests.test_tampered_render_with_updated_hash) ... ok
+test_timeout_resume (test_delivery_box.DeliveryTests.test_timeout_resume) ... ok
+test_upload_and_retry (test_delivery_box.DeliveryTests.test_upload_and_retry) ... ok
+test_inspection_hint_cannot_clear_review (test_explain.NoteExplanations.test_inspection_hint_cannot_clear_review) ... ok
+test_offline_model (test_explain.NoteExplanations.test_offline_model) ... ok
+test_without_model (test_explain.NoteExplanations.test_without_model) ... ok
+test_hold_beats_benign_prefix (test_gate.ClientNotePolicy.test_hold_beats_benign_prefix) ... ok
+test_narrow_inspection_grammar (test_gate.ClientNotePolicy.test_narrow_inspection_grammar) ... ok
+test_unknowns_require_exact_confirmation (test_gate.ClientNotePolicy.test_unknowns_require_exact_confirmation) ... ok
+test_duplicate_and_alias_rejected (test_gate.PersonalGate.test_duplicate_and_alias_rejected) ... ok
+test_opus_no_pdf_even_with_ack (test_gate.PersonalGate.test_opus_no_pdf_even_with_ack) ... ok
+test_review_expires_after_change (test_gate.PersonalGate.test_review_expires_after_change) ... ok
+test_bad_reference (test_personal.PersonalAudit.test_bad_reference) ... ok
+test_renamed_duplicate_wrong_and_missing (test_personal.PersonalAudit.test_renamed_duplicate_wrong_and_missing) ... ok
+test_avoid_greedy_trap (test_planner.Planner.test_avoid_greedy_trap) ... ok
+test_intent_affects_real_reads (test_planner.Planner.test_intent_affects_real_reads) ... ok
+test_no_guess (test_planner.Planner.test_no_guess) ... ok
+test_no_read_on_hold (test_planner.Planner.test_no_read_on_hold) ... ok
+test_replan (test_planner.Planner.test_replan) ... ok
+test_conflicting_configuration (test_planner.WatchDecisions.test_conflicting_configuration) ... ok
+test_multi_source_retry_and_invalidation (test_planner.WatchDecisions.test_multi_source_retry_and_invalidation) ... ok
+test_old_edit (test_recovery.BlindCases.test_old_edit) ... ok
+test_reordered (test_recovery.BlindCases.test_reordered) ... ok
+test_swap (test_recovery.BlindCases.test_swap) ... ok
+test_unrecoverable (test_recovery.BlindCases.test_unrecoverable) ... ok
+test_change_immediately_before_save (test_relay.Monitor.test_change_immediately_before_save) ... ok
+test_change_locks_and_reruns (test_relay.Monitor.test_change_locks_and_reruns) ... ok
+test_old_run_is_invalid (test_relay.Monitor.test_old_run_is_invalid) ... ok
+test_unchanged_stops (test_relay.Monitor.test_unchanged_stops) ... ok
+test_actual_verified_artifacts (test_relay.RecordedStudio.test_actual_verified_artifacts) ... ok
+test_control (test_selected.TestReceipt.test_control) ... ok
+test_inconsistent_copy (test_selected.TestReceipt.test_inconsistent_copy) ... ok
+test_reject_changed_download_count (test_selected.TestReceipt.test_reject_changed_download_count) ... ok
+test_can_hold_even_perfect_album (test_strategy.StrategyTests.test_can_hold_even_perfect_album) ... ok
+test_lossless_policy_requires_explicit_permission (test_strategy.StrategyTests.test_lossless_policy_requires_explicit_permission) ... ok
+test_no_render_bypass (test_strategy.StrategyTests.test_no_render_bypass) ... ok
+test_relinks_permutation (test_strategy.StrategyTests.test_relinks_permutation) ... ok
+test_revision_request_requires_review (test_strategy.StrategyTests.test_revision_request_requires_review) ... ok
+test_tiered_archive (test_strategy.StrategyTests.test_tiered_archive) ... ok
+test_unseen_permutations_and_gaps (test_strategy.StrategyTests.test_unseen_permutations_and_gaps) ... ok
+
+----------------------------------------------------------------------
+Ran 71 tests in 32.190s
+
+OK

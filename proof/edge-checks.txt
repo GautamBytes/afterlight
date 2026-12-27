@@ -1,0 +1,28 @@
+[hold note on perfect album] HTTP 200 status=blocked after=False order=[1, 2, 3, 4, 5, 6] summary='6 of 6 pages verified. Client hold. Delivery withheld.'
+[polite pause phrasing] HTTP 200 status=blocked after=False order=[1, 2, 3, 4, 5, 6] summary='6 of 6 pages verified. Client hold. Delivery withheld.'
+[revision request] HTTP 200 status=blocked after=False order=[6, 1, 2, 3, 4, 5] summary='6 of 6 pages verified. Client hold. Delivery withheld.'
+[unicode/emoji note] HTTP 200 status=blocked after=False order=[1, 2, 3, 4, 5, 6] summary='6 of 6 pages verified. Client hold. Delivery withheld.'
+[empty note, all lost] HTTP 200 status=blocked after=False order=[1, 2, 3, 4, 5, 6] summary='0 of 6 pages verified. Delivery withheld.'
+[all swap] HTTP 200 status=blocked after=False order=[1, 2, 3, 4, 5, 6] summary='6 of 6 pages verified. Client hold. Delivery withheld.'
+[all corrupt] HTTP 200 status=restored after=True order=[1, 2, 3, 4, 5, 6] summary='6 of 6 pages verified. The album matches the approved proof.'
+[reencode only] HTTP 200 status=restored after=True order=[1, 2, 3, 4, 5, 6] summary='6 of 6 pages verified. The album matches the approved proof.'
+[mixed multi-fault] HTTP 200 status=blocked after=False order=[6, 1, 2, 3, 4, 5] summary='5 of 6 pages verified. Client hold. Delivery withheld.'
+[note 600 chars] HTTP 200 status=blocked after=False order=[1, 2, 3, 4, 5, 6] summary='6 of 6 pages verified. Client hold. Delivery withheld.'
+[note 601 chars] HTTP 400 {'error': 'Invalid rehearsal settings.'}
+[bad fault name] HTTP 400 {'error': 'Invalid rehearsal settings.'}
+[5 faults] HTTP 400 {'error': 'Invalid rehearsal settings.'}
+[wrong host] 403
+[cross origin POST] 403
+[text/plain POST] 403
+[oversize run body] 400
+[malformed json] (400, {'error': 'Invalid rehearsal settings.'})
+[traversal GET] 404 404 404
+[personal approve] 200 2
+[renamed working file recovered] HTTP 200 status=restored pdf=True summary='2 of 2 pages verified. The album matches the approved proof.' err=None
+[archive with wrong photo only] HTTP 200 status=blocked pdf=False summary='1 of 2 pages verified. Delivery withheld.' err=None
+[traversal filename] HTTP 400 status=None pdf=False summary=None err=Invalid rehearsal settings.
+[duplicate names] HTTP 400 status=None pdf=False summary=None err=Duplicate filename. Rename files in the same selection and try again.
+[non-image bytes named jpg] HTTP 200 status=blocked pdf=False summary='1 of 2 pages verified. Delivery withheld.' err=None
+[tampered reference] 200 blocked None
+[note 'don't send' (contraction)] HTTP 200 status=blocked pdf=False summary='2 of 2 pages verified. Client hold. Delivery withheld.' err=None
+[note 'wait before delivering'] HTTP 200 status=blocked pdf=False summary='2 of 2 pages verified. Client hold. Delivery withheld.' err=None

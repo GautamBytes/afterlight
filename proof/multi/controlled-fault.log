@@ -1,0 +1,2 @@
+retry queued 6 7 ['Archive 1', 'Archive 3']
+Replanned after corrupt copy: [{'archive': 1, 'files': 4, 'bytes': 577713}, {'archive': 3, 'files': 3, 'bytes': 729767}]

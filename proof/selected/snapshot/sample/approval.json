@@ -1,0 +1,56 @@
+[
+  {
+    "title": "The Couple",
+    "sha256": "3bf9732f1fb491b42f0dc0e4e3c37118f5c801786ecf2b1cab41f8541443ac46",
+    "render": "889e57d7ba67eb0d0a7eea8f37086dc3c380c4e9db136c5ed9ddc831b1688cfb",
+    "caption": "The bride and groom together outdoors in a wedding portrait",
+    "boxSha1": "c62c5ab592af5f7b18831def5cb603b2c9b55823",
+    "pixels": "3c40e8eff9c545acc6d7433e3a35de68b9551f0c74188ad6336d3279f1b11f76",
+    "allowPixels": true
+  },
+  {
+    "title": "The Rings",
+    "sha256": "48f286c495745c0de5c0055a380d3a894c77d918ff127394e71ac51421ca8281",
+    "render": "a3594b89c0ac86c64184ea9417a59b54cb2237f02fa9df5059f01cbff8e4ad00",
+    "caption": "The wedding rings and engagement jewelry",
+    "boxSha1": "c618b03624aa9e73418b287fbed3f1c7aa4904de",
+    "pixels": "0f2f5e180e0d8f5ff4e822c6285a4603aed4b22a68edef790a238dc92e370f75",
+    "allowPixels": true
+  },
+  {
+    "title": "The Bouquet",
+    "sha256": "359de0db73f7f0a6098812ba1a3ae164d999ee9087b568c552422c71fbb3d266",
+    "render": "8d930425fb4e91ef82f4b41455c9d82ece679f5b57898ddc3b9a9243105ca3da",
+    "caption": "A bridal bouquet of flowers",
+    "boxSha1": "b5b389d7a594053410c645755893d5be33f743be",
+    "pixels": "6beab94bc6eac96595ceea9232b08835392824fd52e2c9e59949547623f0b558",
+    "allowPixels": true
+  },
+  {
+    "title": "The Vows",
+    "sha256": "c97c8f2c612df1a346fa9193a5baa243bf36defa483883436c9b1177e4762abd",
+    "render": "2b2399ea11cffb117b74e59600a1509cc4adffb9a6f6cd9a64cd651f77292a79",
+    "caption": "Exchanging wedding vows at the ceremony",
+    "boxSha1": "9eb3eb4669df98ac18b91fe7b863b399c6222b0f",
+    "pixels": "640357bc000a92869491f07292696ceea26bb9a1ab19a94bef8f5de9c8e9e97f",
+    "allowPixels": true
+  },
+  {
+    "title": "The Reception",
+    "sha256": "a04b14c33a76786216f90f3e71e0021bdd858aff872f4444624c0e1cabe19088",
+    "render": "b1ecea5a0e7c9532a8b4dd4191062def6aee167ea559553f246b9179b672ffee",
+    "caption": "Reception venue and wedding dinner setting",
+    "boxSha1": "dbf0bb33b01bcf077bfab202449ce15b291344a6",
+    "pixels": "d9ad4b5f21ab2bbf296f128a61d32fa13f816eaada427cd0621d6b88488bc5ee",
+    "allowPixels": true
+  },
+  {
+    "title": "The Cake",
+    "sha256": "d774333e81de32af8fd578939eff7b246ba7acb0b2b72b99c2590afdd4c1306f",
+    "render": "81bfa3191144277b8c5709fec25d446219e2ffcf7b118d55c1eac1ae7dc60885",
+    "caption": "Wedding cake dessert",
+    "boxSha1": "7223863d721403262b81f78ffa2c5994819bef6d",
+    "pixels": "1f57f5a8e1ec4de3885b6bbdd9ceac056a17719d2e2644488451f1071ce1e373",
+    "allowPixels": true
+  }
+]

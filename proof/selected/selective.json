@@ -1,0 +1,52 @@
+{
+  "utc": "2026-12-27T05:58:54.585648+00:00",
+  "connector": "Box",
+  "startPages": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "transport": {
+    "listed": 6,
+    "selected": 1,
+    "skipped": 5,
+    "downloaded": 1,
+    "bytes": 149596,
+    "avoidedBytes": 1049182,
+    "retries": 0
+  },
+  "strict": {
+    "listed": 6,
+    "selected": 0,
+    "skipped": 6,
+    "downloaded": 0,
+    "bytes": 0,
+    "avoidedBytes": 1198778,
+    "retries": 0
+  },
+  "intact": {
+    "listed": 0,
+    "selected": 0,
+    "skipped": 0,
+    "downloaded": 0,
+    "bytes": 0,
+    "avoidedBytes": 0,
+    "retries": 0
+  },
+  "strictResult": "blocked",
+  "intactResult": "verified",
+  "pdf": {
+    "before": "6375d6b95f9d47bdc9fc42b00c955a6b5dc9d9c7bd8657131923abe8e15e2988",
+    "after": "f5a714e4628a9167ca719a5f45ce1dd61cf5aa2096cf3ce2e3458934c0edb646"
+  },
+  "source": {
+    "engine.py": "2f41d4d435a98abbc7eeee1b928fd006959516f5dc699044c2b4d9ce17d9a3dc",
+    "afterlight.py": "685158b8e00bd4a0c824b8a52e7c4bb26be3a88c0f920f83506bf7b9c4b572ff",
+    "box_source.py": "c65116bebbf4ebf4bb70ae0831eaf27b3645018a7d635e43bf1899b00eb07946",
+    "semantics.py": "4b0bb20a0ca68663c91699effc4c3eaea14d368bafca48eb2a9fb95801b2c513",
+    "selective_check.py": "bc59b458d3d0db6334114ce497737a28c7402707e27f20b6bf6418be0ce56278",
+    "sample/approval.json": "65f40e91bc231d26f2ba8338257fbc77481b94b7b55263c436b05d909c8a7007"
+  }
+}

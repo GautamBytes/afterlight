@@ -1,0 +1,5 @@
+dessert [2, 1] 6 downloads
+jewelry [1, 2] 6 downloads
+retry [1, 3] 7 downloads
+browser/queued [2, 1] 6 downloads
+Local PDFium verification 6/6. Both downloaded files match initial save and repeat receipts.

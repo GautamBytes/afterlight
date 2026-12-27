@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.600
+The wedding was Saturday.
+
+00:00:02.600 --> 00:00:04.640
+The album's due tomorrow.
+
+00:00:04.640 --> 00:00:05.960
+And the photographer
+
+00:00:05.960 --> 00:00:07.680
+just lost her laptop.
+
+00:00:07.680 --> 00:00:09.880
+Luckily, she has a backup!
+
+00:00:09.880 --> 00:00:11.800
+But look at the preview.
+
+00:00:11.800 --> 00:00:13.680
+The rings appear twice.
+
+00:00:13.680 --> 00:00:15.360
+Their portrait is gone.
+
+00:00:15.360 --> 00:00:17.160
+Afterlight checks the actual pages
+
+00:00:17.160 --> 00:00:18.480
+against the approved album.
+
+00:00:18.480 --> 00:00:20.080
+If a photo is wrong,
+
+00:00:20.080 --> 00:00:22.080
+it searches for the exact original.
+
+00:00:22.080 --> 00:00:24.440
+The missing portrait is back.
+
+00:00:24.440 --> 00:00:25.720
+But if we take away
+
+00:00:25.720 --> 00:00:27.120
+the last good copy,
+
+00:00:27.120 --> 00:00:28.720
+Afterlight blocks delivery.
+
+00:00:28.720 --> 00:00:30.360
+Bring your own photos,
+
+00:00:30.360 --> 00:00:32.080
+check which originals have backups,
+
+00:00:32.080 --> 00:00:34.400
+and try losing the entire laptop.
+
+00:00:34.400 --> 00:00:36.120
+Now for a separate test
+
+00:00:36.120 --> 00:00:36.880
+with three photos.
+
+00:00:36.880 --> 00:00:38.760
+We’re running Afterlight on a Fly Sprite,
+
+00:00:38.760 --> 00:00:40.800
+connected to a private Box folder.
+
+00:00:40.800 --> 00:00:43.520
+But only two originals are in Box.
+
+00:00:43.520 --> 00:00:45.120
+Even one missing photo
+
+00:00:45.120 --> 00:00:47.600
+is enough to block delivery.
+
+00:00:47.600 --> 00:00:50.000
+I put the missing photo in Box
+
+00:00:50.000 --> 00:00:51.240
+under a different name.
+
+00:00:51.240 --> 00:00:52.840
+Even when I leave the page,
+
+00:00:52.840 --> 00:00:54.760
+the agent keeps watching.
+
+00:00:54.760 --> 00:00:56.800
+It spots the change,
+
+00:00:56.800 --> 00:00:57.800
+checks the files
+
+00:00:57.800 --> 00:00:59.520
+and rebuilds all three pages.
+
+00:00:59.520 --> 00:01:02.040
+I still decide when to send the album.
+
+00:01:02.040 --> 00:01:03.240
+I click approve.
+
+00:01:03.240 --> 00:01:04.800
+Afterlight saves a new PDF
+
+00:01:04.800 --> 00:01:05.760
+and a report
+
+00:01:05.760 --> 00:01:07.120
+to a private Box folder,
+
+00:01:07.120 --> 00:01:10.840
+then verifies both files.
+
+00:01:10.840 --> 00:01:13.160
+We downloaded both files again.
+
+00:01:13.160 --> 00:01:14.240
+Every page matched,
+
+00:01:14.240 --> 00:01:16.600
+and both files passed the final check.
+
+00:01:16.600 --> 00:01:18.840
+You can't shoot that wedding twice.
+
+00:01:18.840 --> 00:01:19.840
+With Afterlight,
+
+00:01:19.840 --> 00:01:21.960
+you can rehearse the delivery.

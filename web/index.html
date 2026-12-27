@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ee">
+<title>Afterlight · Album recovery studio</title>
+<link rel="icon" href="data:,">
+<link href="/studio.css" rel="stylesheet">
+<script defer src="/studio.js"></script>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="/" aria-label="Afterlight home"><svg width="38" height="38" viewBox="-20 -20 40 40" aria-hidden="true"><defs><path id="blade" d="M-1 -19 Q10 -19 15 -11 L3 -6 L-3 -6Z"/></defs><use href="#blade"/><use href="#blade" transform="rotate(60)"/><use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(180)"/><use href="#blade" transform="rotate(240)"/><use href="#blade" transform="rotate(300)"/></svg>Afterlight</a>
+  <nav aria-label="Workspace">
+   <button id="studio" aria-current="page"><i data-icon="grid"></i> Studio</button>
+   <a href="/live.html">Fly proof</a><button id="history"><i data-icon="clock"></i> Run history</button>
+  </nav>
+  <div class="aux"><a id="personal" href="/personal.html" aria-label="Bring your own album"><i data-icon="folder"></i><span>Bring your own album</span></a>
+  <button id="guide" aria-label="How it works"><i data-icon="info"></i></button></div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="mast">
+  <div>
+   <p class="eyebrow"><span class="dot"></span> Sample album<span class="collection"><span class="sep"> / </span>Wedding collection</span></p>
+   <h1 id="title">Loading album…</h1>
+  </div>
+  <p id="story">Their wedding was Saturday. The album is due tomorrow. The laptop is gone.</p>
+  <div id="drillActions">
+  <button id="shuffle" class="mix" disabled title="Run a random mix of faults with your current note"><i data-icon="shuffle"></i><span>Surprise me</span></button>
+  <button id="reset" class="outline" disabled><i data-icon="reset"></i> Reset faults</button>
+  </div>
+ </div>
+ <div id="runtime" hidden>● &nbsp; Fly Sprite &nbsp; / &nbsp; Private Box archive &nbsp; · &nbsp; Sample files only</div>
+<p role="alert" id="error" hidden></p>
+ <section id="workspace" hidden>
+  <article class="viewer">
+   <div class="tools">
+    <div class="previewPicker"><button id="approved" aria-pressed="true">Approved</button><button id="togglePreview" aria-pressed="false">Simulated fault</button></div>
+    <span class="mono" id="previewState"></span>
+    <button type="button" id="zoom" aria-label="Enlarge preview"><i data-icon="expand"></i></button>
+   </div>
+   <div class="screen" id="screen">
+     <img id="photo" alt="">
+     <div id="empty" hidden><i data-icon="missing"></i><strong></strong></div>
+     <div class="sights" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+     <div id="scan" hidden>Reading the album…</div>
+    </div>
+   <div class="tools">
+    <span class="frame"><b class="mono" id="counter"></b><span id="caption"></span></span>
+    <div class="controls"><button id="prev" aria-label="Previous page"><i data-icon="left"></i></button><button id="next" aria-label="Next page"><i data-icon="right"></i></button></div>
+   </div>
+   <div id="strip" role="group" aria-label="Choose a page"></div>
+  </article>
+  <button class="primary" id="quickRun" type="submit" form="lab"><i data-icon="play"></i><span>Run recovery</span><small></small></button>
+  <form id="lab">
+   <div class="section-line"><h2>Recovery drill</h2><span id="count" class="tag"></span></div>
+   <p>Choose a fault below, or try “Surprise me” to run a mixed drill on this album.</p>
+   <fieldset><legend class="eyebrow" id="legend">Page fault</legend><div id="faults"></div></fieldset>
+   <p id="hint" aria-live="polite"></p>
+   <label for="note" class="eyebrow">Client note <span class="optional">Optional</span></label>
+   <textarea id="note" rows="2" maxlength="300" aria-describedby="note-hint"></textarea>
+   <small id="note-hint">Notes prioritize review. Approval rules and page checks control delivery.</small>
+   <label id="ack" hidden><input type="checkbox" id="reviewed"> I reviewed this exact note and confirmed it permits this proof.</label><button class="primary" type="submit" id="run"><i data-icon="play"></i><span>Run recovery</span><i data-icon="right"></i></button>
+   <small class="safe"><i data-icon="shield"></i> Runs on copies. Originals stay untouched.</small>
+  </form>
+ </section>
+ <section id="result" hidden aria-labelledby="outcome">
+  <div class="out-head">
+   <div><p class="eyebrow" id="stamp"></p><h2 id="outcome" tabindex="-1"></h2><p id="summary"></p></div>
+   <div class="actions"><button class="mix" id="again" title="Run a new mix of faults with your current note"><i data-icon="shuffle"></i> New drill</button><button class="outline" id="retry"><i data-icon="reset"></i> Edit &amp; retry</button><button id="rescue" class="primary" hidden>Save recovery list</button><a class="primary" id="download" download><i data-icon="download"></i> Download album</a></div>
+  </div>
+  <p id="faultStory" hidden></p>
+  <div id="boxPanel" hidden><div><strong id="transfer"></strong><div id="monitor" role="status"></div></div><button id="watchBox" class="outline">Watch Box</button><button id="saveBox" class="primary">Save privately to Box</button></div>
+<div class="actions" id="pages" aria-label="Inspect page results"></div>
+  <div class="resultGrid">
+  <div class="proofWindow">
+    <div class="section-line"><span id="pageTitle"></span><button id="compareMode" aria-pressed="false">Slide to compare</button></div>
+    <div class="comparison" id="comparison">
+   <figure><figcaption>Before recovery</figcaption><img id="before" alt=""></figure>
+   <figure><figcaption id="post-label"></figcaption><img id="after" alt=""><p id="unavailable">No verified replacement</p></figure>
+  </div>
+  <label id="wipe" hidden><span class="sr-only">Reveal repaired page</span><input type="range" id="reveal" min="0" max="100" value="50"></label>
+   </div>
+   <aside class="finding" aria-live="polite">
+    <span class="eyebrow" id="pageState"></span>
+    <h3 id="decision"></h3><p id="source"></p>
+    <ul id="trace"></ul>
+    <p id="nextStep"></p>
+    <div id="strategies"><h3 class="eyebrow">Recovery paths</h3><p id="strategy"></p><div id="attempts"></div></div>
+   </aside>
+  </div>
+  <details open><summary>Recovery evidence</summary><ol id="events"></ol><ul id="notes"></ul></details>
+  <div class="actions"><a id="original" class="outline" target="_blank" rel="noopener">Open original PDF <i data-icon="expand"></i></a><a id="report" class="outline" download>Download report <i data-icon="download"></i></a></div>
+ </section>
+ <div role="status" class="sr-only" id="status"></div>
+</main>
+<div class="wrap" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="outline" href="/strategy.html">Try the archive planner ↗</a><a class="outline" href="/judge/">Open judge demo ↗</a></div><footer class="wrap"><span>Afterlight</span><span class="mono">Local studio · Sample photos</span></footer>
+<dialog id="overlay"><div class="tools"><h2 id="heading"></h2><button id="close" aria-label="Close"><i data-icon="close"></i></button></div><div id="content"></div></dialog>
+</body>
+</html>

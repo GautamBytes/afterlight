@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Afterlight · Recovery routes</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/strategy.css">
+<script defer src="/strategy.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/" aria-label="Afterlight home"><svg width="36" height="36" viewBox="-20 -20 40 40" aria-hidden="true"><defs><path id="blade" d="M-1 -19 Q10 -19 15 -11 L3 -6 L-3 -6Z"/></defs><use href="#blade"/><use href="#blade" transform="rotate(60)"/><use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(180)"/><use href="#blade" transform="rotate(240)"/><use href="#blade" transform="rotate(300)"/></svg>Afterlight</a>
+<a class="back" href="/">← <span>Back to </span>studio</a></div></header>
+<main class="wrap">
+<div class="intro">
+<div><small>Local rehearsal &nbsp; / &nbsp; Mira &amp; Jules</small><h1>Recovery routes</h1></div>
+<p>Six photos are scattered across three archives. Which ones should Afterlight open first?</p>
+</div>
+<div id="stage">
+<form id="plan">
+<fieldset><legend>01 &nbsp; Choose a scenario</legend>
+<div class="options">
+<label><input id="healthy" type="radio" name="scenario" value="healthy" checked><span>Complete archives<em>Find the shortest route.</em></span></label>
+<label><input id="damaged" type="radio" name="scenario" value="damaged"><span>Damaged original<em>Try another source if a file fails.</em></span></label>
+<label><input id="missing" type="radio" name="scenario" value="missing"><span>Missing cake photo<em>Remove page 06 from every archive.</em></span></label>
+</div></fieldset>
+<fieldset><legend>02 &nbsp; Set the priority</legend>
+<div class="presets"><button type="button" id="dessert">Dessert</button><button type="button" id="jewelry">Jewelry</button></div>
+<label for="note" class="note">Client note</label>
+<textarea id="note" maxlength="300" rows="2">Check the dessert first.</textarea>
+</fieldset>
+<button id="run" type="submit">Run recovery <span aria-hidden="true">→</span></button>
+<p id="error" role="alert" hidden></p>
+</form>
+<div class="review">
+<section class="table" aria-label="Approved album">
+<div class="row"><small>Approved album</small><span id="progress" role="status">6 originals</span></div>
+<div id="frames"></div>
+<div id="summary" tabindex="-1" role="status">Ready to rehearse</div>
+<p id="detail">Change the note to steer the search. Every recovered page must still pass the same checks.</p>
+<div id="files" hidden><a href="#" id="pdf" download>Download album ↓</a><a href="#" id="report" download>Decision log ↓</a></div>
+</section>
+<section id="result" hidden aria-label="Recovery decisions">
+<div class="row"><h2>Search order</h2><small id="priority"></small></div>
+<p id="reason"></p>
+<ol id="trace"></ol>
+<div id="inventory"><h2>Source inventory</h2>
+<p>The numbers show which pages each archive lists. A listed file can still fail verification.</p>
+<div id="sources"></div></div>
+</section>
+<section id="help">
+<h2>One note, two decisions</h2>
+<p>Afterlight looks for the smallest set of archives that can rebuild the album. Your note helps pick which archive to try first. A damaged file can change the plan.</p>
+<p>Try dessert, then jewelry. Compare the first archive in each run.</p>
+</section>
+</div>
+</div>
+<footer>Afterlight &nbsp; / &nbsp; Licensed sample photographs · Simulated archives · Local recovery</footer>
+</main>
+</body></html>

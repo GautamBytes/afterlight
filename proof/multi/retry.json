@@ -1,0 +1,137 @@
+{
+  "phase": "queued",
+  "message": "All pages match. Waiting for human approval.",
+  "active": true,
+  "checks": 1,
+  "remaining": 19,
+  "run": "e8bd31cdaad543fa8cb3079a9cd2da11",
+  "total": 6,
+  "matched": 6,
+  "downloaded": 7,
+  "pages": [
+    {
+      "title": "The bride and groom together outdoors in a wedding portrait",
+      "verified": true,
+      "before": "/desk-files/e8bd31cdaad543fa8cb3079a9cd2da11/b0.jpg",
+      "after": "/desk-files/e8bd31cdaad543fa8cb3079a9cd2da11/a0.jpg",
+      "decision": "Approved source retained."
+    },
+    {
+      "title": "The wedding rings and engagement jewelry",
+      "verified": true,
+      "before": "/desk-files/e8bd31cdaad543fa8cb3079a9cd2da11/b1.jpg",
+      "after": "/desk-files/e8bd31cdaad543fa8cb3079a9cd2da11/a1.jpg",
+      "decision": "Approved source retained."
+    },
+    {
+      "title": "A bridal bouquet of flowers",
+      "verified": true,
+      "before": "/desk-files/e8bd31cdaad543fa8cb3079a9cd2da11/b2.jpg",
+      "after": "/desk-files/e8bd31cdaad543fa8cb3079a9cd2da11/a2.jpg",
+      "decision": "Approved source retained."
+    },
+    {
+      "title": "Exchanging wedding vows at the ceremony",
+      "verified": true,
+      "before": "/desk-files/e8bd31cdaad543fa8cb3079a9cd2da11/b3.jpg",
+      "after": "/desk-files/e8bd31cdaad543fa8cb3079a9cd2da11/a3.jpg",
+      "decision": "Approved source retained."
+    },
+    {
+      "title": "Reception venue and wedding dinner setting",
+      "verified": true,
+      "before": "/desk-files/e8bd31cdaad543fa8cb3079a9cd2da11/b4.jpg",
+      "after": "/desk-files/e8bd31cdaad543fa8cb3079a9cd2da11/a4.jpg",
+      "decision": "Approved source retained."
+    },
+    {
+      "title": "Wedding cake dessert",
+      "verified": true,
+      "before": "/desk-files/e8bd31cdaad543fa8cb3079a9cd2da11/b5.jpg",
+      "after": "/desk-files/e8bd31cdaad543fa8cb3079a9cd2da11/a5.jpg",
+      "decision": "Approved source retained."
+    }
+  ],
+  "events": [
+    "Reference loaded. Monitoring on the Sprite.",
+    "Initial inventory.",
+    "Archive 1 \u00b7 3 accepted, 1 rejected. At least 2 archives are needed. Start with requested page 2.",
+    "Archive 3 \u00b7 3 accepted, 0 rejected. Replanned after a rejected copy. One archive can fill the available gaps. Start with requested page 2.",
+    "Fetched 7 original(s). Rechecked all 6 pages.",
+    "All pages match. Waiting for human approval."
+  ],
+  "notePolicy": "clear",
+  "explanation": "Inspection request. MiniLM suggests page 2 from its caption. All pages still need verification.",
+  "receipt": null,
+  "pdf": "/desk-files/e8bd31cdaad543fa8cb3079a9cd2da11/after.pdf",
+  "route": {
+    "priority": 2,
+    "priorityReason": "MiniLM matched the note to page 2.",
+    "trace": [
+      {
+        "source": "Archive 1",
+        "reason": "At least 2 archives are needed. Start with requested page 2.",
+        "accepted": [
+          1,
+          3,
+          4
+        ],
+        "rejected": [
+          2
+        ]
+      },
+      {
+        "source": "Archive 3",
+        "reason": "Replanned after a rejected copy. One archive can fill the available gaps. Start with requested page 2.",
+        "accepted": [
+          2,
+          5,
+          6
+        ],
+        "rejected": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Archive 1",
+        "pages": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "name": "Archive 2",
+        "pages": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "name": "Archive 3",
+        "pages": [
+          1,
+          2,
+          5,
+          6
+        ]
+      }
+    ]
+  },
+  "fault": "Controlled corruption of the first downloaded ring JPEG in temporary Sprite storage, after Box transport. Box originals unchanged.",
+  "actualTransfers": [
+    {
+      "archive": 1,
+      "files": 4,
+      "bytes": 577713
+    },
+    {
+      "archive": 3,
+      "files": 3,
+      "bytes": 729767
+    }
+  ]
+}

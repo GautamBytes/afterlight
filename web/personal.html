@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Afterlight · Your album</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/studio.css"><link rel="stylesheet" href="/personal.css"><script defer src="/personal.js"></script></head>
+<body><header><div class="wrap bar"><a class="brand" href="/" aria-label="Afterlight home"><svg width="38" height="38" viewBox="-20 -20 40 40" aria-hidden="true"><defs><path id="blade" d="M-1 -19 Q10 -19 15 -11 L3 -6 L-3 -6Z"/></defs><use href="#blade"/><use href="#blade" transform="rotate(60)"/><use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(180)"/><use href="#blade" transform="rotate(240)"/><use href="#blade" transform="rotate(300)"/></svg>Afterlight</a><a href="/">← Sample studio</a></div></header>
+<main class="wrap">
+<div class="intro"><div><span class="eyebrow">Private workspace / Local only</span><h1>Your album</h1></div>
+<p>Which photos would you lose with your laptop? Compare both sets against the originals your client chose.</p></div>
+<div class="steps">
+<section><span class="number">01</span><h2>Keep a reference</h2>
+<p>Select up to 12 approved JPEGs or PNGs. Review them in filename order. The reference contains filenames and fingerprints. Store it separately from the photographs.</p>
+<label>Approved photos<input type="file" id="photos" multiple accept="image/jpeg,image/png"></label>
+<div id="contact"></div><div id="blankStrip" aria-hidden="true"><i>01</i><i>02</i><i>03</i><i>04</i></div>
+<label class="check"><input type="checkbox" id="pixels">Allow metadata changes only if every decoded RGB pixel and the rendered proof still match.</label>
+<button class="primary" id="approve">Create reference</button>
+<div id="reference"></div></section>
+<section><span class="number">02</span><h2>Rehearse delivery</h2>
+<p id="source">Load an existing trusted reference or create one here. Never use a record supplied by an untrusted backup.</p>
+<label>Saved reference<input id="manifest" type="file" accept=".json"></label>
+<label>Working photos<input id="working" type="file" multiple accept="image/jpeg,image/png"></label>
+<label>Backup photos<input id="archive" type="file" multiple accept="image/jpeg,image/png"></label>
+<div class="auditAction"><button id="audit" type="button">Check backup coverage <span aria-hidden="true">↗</span></button><p>Exact file check in your browser. No upload or PDF creation.</p></div>
+<label>Review note<input id="client" type="text" maxlength="480" placeholder="Check the ceremony first"></label>
+<p role="status" id="why" hidden></p><div id="reviewPanel" hidden>
+<p>The note needs review. Confirm with the client before proceeding. Edit the note to record a hold or revision.</p>
+<label class="check"><input type="checkbox" id="reviewed">I reviewed this exact note and confirmed that no hold or revision is pending.</label>
+</div>
+<label class="check"><input id="hold" type="checkbox">Withhold the final PDF even if all photos match</label>
+<button class="primary" id="recover">Check and recover</button>
+<button class="outline" id="blackout">Simulate laptop loss</button>
+<p class="explain">Rebuild from backups alone. Working files stay on this device and are excluded from this test.</p>
+</section></div>
+<p role="status" id="message"></p><section id="auditReport" aria-labelledby="auditTotal" hidden>
+ <div class="auditHead">
+  <div><span class="eyebrow">Backup coverage / Exact files</span><h2 id="auditTotal" tabindex="-1"></h2></div>
+  <a class="outline" id="checklist" download="afterlight-checklist.txt">Save checklist ↓</a>
+ </div>
+ <div id="auditBar" aria-hidden="true"></div>
+ <p id="priority"></p>
+ <ol id="auditRows" aria-label="File locations and next steps"></ol>
+ <p class="explain">Only exact file contents count here, even when your proof allows metadata changes. A file selected twice may be on the same drive. Confirm storage independence, then run a laptop-loss rehearsal before releasing the album.</p>
+</section>
+<section id="result" hidden><p class="eyebrow" id="mode"></p><h2 id="summary"></h2><p id="path"></p><div id="links"></div><div id="coverage"></div><p id="risk"></p><aside id="finder" hidden><h3>Search another folder</h3><p>Choose a batch of photos. Your browser will keep only exact matches for the missing originals, then rerun the full check. Your existing selections stay in place.</p><label>More candidates<input type="file" multiple id="extra" accept="image/jpeg,image/png"></label><p role="status" id="filterResult"></p></aside><ol id="list"></ol></section>
+<p class="fine">Up to 12 MiB per file and 32 MiB per request. Files go only to this local server. Temporary copies are discarded after processing. Downloaded files stay on your device. Review notes can prioritize pages but cannot authorize image changes. Always confirm client instructions manually.</p>
+</main></body></html>

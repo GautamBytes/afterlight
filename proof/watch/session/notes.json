@@ -1,0 +1,16 @@
+[
+  {
+    "phase": "blocked",
+    "checks": 0,
+    "notePolicy": "review",
+    "explanation": "Beyond a standard check. No clear page match. Possible timing condition. Confirm when the client wants delivery.",
+    "downloaded": 0
+  },
+  {
+    "phase": "blocked",
+    "checks": 0,
+    "notePolicy": "hold",
+    "explanation": "Hold or revision wording. No clear page match. Confirm clearance or request an updated approval.",
+    "downloaded": 0
+  }
+]

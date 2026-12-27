@@ -1,0 +1,25 @@
+{
+  "utc": "2026-12-27T05:37:35.962170+00:00",
+  "connector": "Box",
+  "downloads": 6,
+  "trials": [
+    {
+      "case": "same-name",
+      "page": 2,
+      "result": "restored",
+      "matches": 6
+    },
+    {
+      "case": "old-edit",
+      "page": 5,
+      "result": "restored",
+      "matches": 6
+    },
+    {
+      "case": "no-source",
+      "page": 2,
+      "result": "blocked",
+      "matches": 5
+    }
+  ]
+}

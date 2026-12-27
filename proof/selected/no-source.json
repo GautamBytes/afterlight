@@ -1,0 +1,246 @@
+{
+  "id": "trial-no-source",
+  "requests": [
+    {
+      "reference": "The Reception",
+      "sha256": "a04b14c33a76786216f90f3e71e0021bdd858aff872f4444624c0e1cabe19088",
+      "pages": [
+        5
+      ],
+      "action": "Locate original"
+    }
+  ],
+  "pdfSha256": null,
+  "noteRanking": [
+    [
+      5,
+      0.546
+    ],
+    [
+      4,
+      0.166
+    ],
+    [
+      1,
+      0.151
+    ],
+    [
+      2,
+      0.124
+    ],
+    [
+      3,
+      0.104
+    ],
+    [
+      0,
+      0.103
+    ]
+  ],
+  "inspectionOrder": [
+    6,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "hold": false,
+  "strategy": "Working files \u2192 Box copy \u2192 Approved lossless fallback",
+  "attempts": [
+    {
+      "label": "Working files",
+      "matches": 5,
+      "total": 6
+    },
+    {
+      "label": "Box copy",
+      "matches": 5,
+      "total": 6
+    },
+    {
+      "label": "Approved lossless fallback",
+      "matches": 5,
+      "total": 6
+    }
+  ],
+  "verification": "Approved source bytes or explicitly permitted decoded RGB match plus PDF panel and text",
+  "approvedRenders": [
+    "889e57d7ba67eb0d0a7eea8f37086dc3c380c4e9db136c5ed9ddc831b1688cfb",
+    "a3594b89c0ac86c64184ea9417a59b54cb2237f02fa9df5059f01cbff8e4ad00",
+    "8d930425fb4e91ef82f4b41455c9d82ece679f5b57898ddc3b9a9243105ca3da",
+    "2b2399ea11cffb117b74e59600a1509cc4adffb9a6f6cd9a64cd651f77292a79",
+    "b1ecea5a0e7c9532a8b4dd4191062def6aee167ea559553f246b9179b672ffee",
+    "81bfa3191144277b8c5709fec25d446219e2ffcf7b118d55c1eac1ae7dc60885"
+  ],
+  "initialMatches": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    true
+  ],
+  "finalMatches": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    true
+  ],
+  "status": "blocked",
+  "summary": "5 of 6 pages verified. Delivery withheld.",
+  "beforePdf": "before.pdf",
+  "afterPdf": null,
+  "report": "report.json",
+  "pages": [
+    {
+      "title": "The Couple",
+      "before": "b0.jpg",
+      "after": "a0.jpg",
+      "source": "approved-page-1.jpg",
+      "decision": "Approved source retained.",
+      "trace": [
+        "Approved source present.",
+        "Working page 1 \u00b7 approved-page-1.jpg \u00b7 exact bytes",
+        "PDF image and text match."
+      ],
+      "verified": true,
+      "observed": "3bf9732f1fb491b42f0dc0e4e3c37118f5c801786ecf2b1cab41f8541443ac46",
+      "expected": "3bf9732f1fb491b42f0dc0e4e3c37118f5c801786ecf2b1cab41f8541443ac46",
+      "basis": "bytes",
+      "location": "Working page 1",
+      "nextStep": "Ready for proof review."
+    },
+    {
+      "title": "The Rings",
+      "before": "b1.jpg",
+      "after": "a1.jpg",
+      "source": "approved-page-2.jpg",
+      "decision": "Approved source retained.",
+      "trace": [
+        "Approved source present.",
+        "Working page 2 \u00b7 approved-page-2.jpg \u00b7 exact bytes",
+        "PDF image and text match."
+      ],
+      "verified": true,
+      "observed": "48f286c495745c0de5c0055a380d3a894c77d918ff127394e71ac51421ca8281",
+      "expected": "48f286c495745c0de5c0055a380d3a894c77d918ff127394e71ac51421ca8281",
+      "basis": "bytes",
+      "location": "Working page 2",
+      "nextStep": "Ready for proof review."
+    },
+    {
+      "title": "The Bouquet",
+      "before": "b2.jpg",
+      "after": "a2.jpg",
+      "source": "approved-page-3.jpg",
+      "decision": "Approved source retained.",
+      "trace": [
+        "Approved source present.",
+        "Working page 3 \u00b7 approved-page-3.jpg \u00b7 exact bytes",
+        "PDF image and text match."
+      ],
+      "verified": true,
+      "observed": "359de0db73f7f0a6098812ba1a3ae164d999ee9087b568c552422c71fbb3d266",
+      "expected": "359de0db73f7f0a6098812ba1a3ae164d999ee9087b568c552422c71fbb3d266",
+      "basis": "bytes",
+      "location": "Working page 3",
+      "nextStep": "Ready for proof review."
+    },
+    {
+      "title": "The Vows",
+      "before": "b3.jpg",
+      "after": "a3.jpg",
+      "source": "approved-page-4.jpg",
+      "decision": "Approved source retained.",
+      "trace": [
+        "Approved source present.",
+        "Working page 4 \u00b7 approved-page-4.jpg \u00b7 exact bytes",
+        "PDF image and text match."
+      ],
+      "verified": true,
+      "observed": "c97c8f2c612df1a346fa9193a5baa243bf36defa483883436c9b1177e4762abd",
+      "expected": "c97c8f2c612df1a346fa9193a5baa243bf36defa483883436c9b1177e4762abd",
+      "basis": "bytes",
+      "location": "Working page 4",
+      "nextStep": "Ready for proof review."
+    },
+    {
+      "title": "The Reception",
+      "before": "b4.jpg",
+      "after": null,
+      "source": null,
+      "decision": "No approved replacement found.",
+      "trace": [
+        "The working file could not be decoded.",
+        "Other pages: no original among 5 files.",
+        "Box copy: no original among 5 files.",
+        "Rendered proof differs."
+      ],
+      "verified": false,
+      "observed": null,
+      "expected": "a04b14c33a76786216f90f3e71e0021bdd858aff872f4444624c0e1cabe19088",
+      "basis": null,
+      "nextStep": "Request the approved original or add another archive."
+    },
+    {
+      "title": "The Cake",
+      "before": "b5.jpg",
+      "after": "a5.jpg",
+      "source": "approved-page-6.jpg",
+      "decision": "Approved source retained.",
+      "trace": [
+        "Approved source present.",
+        "Working page 6 \u00b7 approved-page-6.jpg \u00b7 exact bytes",
+        "PDF image and text match."
+      ],
+      "verified": true,
+      "observed": "d774333e81de32af8fd578939eff7b246ba7acb0b2b72b99c2590afdd4c1306f",
+      "expected": "d774333e81de32af8fd578939eff7b246ba7acb0b2b72b99c2590afdd4c1306f",
+      "basis": "bytes",
+      "location": "Working page 6",
+      "nextStep": "Ready for proof review."
+    }
+  ],
+  "events": [
+    "Loaded 6 approved page fingerprints.",
+    "Initial PDF opened. 5 of 6 pages match the approved render.",
+    "Box copy: searched 5 files, 1 pages unresolved.",
+    "Page 5: No approved replacement found.",
+    "Checked 6 output pages. No final PDF released."
+  ],
+  "notes": [
+    "Priority review: The Cake",
+    "Local MiniLM compares the note with captions. It cannot approve a replacement."
+  ],
+  "candidates": [
+    {
+      "file": "2a4be185d875.jpg",
+      "sha256": "d774333e81de32af8fd578939eff7b246ba7acb0b2b72b99c2590afdd4c1306f",
+      "location": "Box copy"
+    },
+    {
+      "file": "74c3926f9c88.jpg",
+      "sha256": "48f286c495745c0de5c0055a380d3a894c77d918ff127394e71ac51421ca8281",
+      "location": "Box copy"
+    },
+    {
+      "file": "9e70473120e8.jpg",
+      "sha256": "3bf9732f1fb491b42f0dc0e4e3c37118f5c801786ecf2b1cab41f8541443ac46",
+      "location": "Box copy"
+    },
+    {
+      "file": "b78bcd5448f0.jpg",
+      "sha256": "359de0db73f7f0a6098812ba1a3ae164d999ee9087b568c552422c71fbb3d266",
+      "location": "Box copy"
+    },
+    {
+      "file": "c131f8366f1d.jpg",
+      "sha256": "c97c8f2c612df1a346fa9193a5baa243bf36defa483883436c9b1177e4762abd",
+      "location": "Box copy"
+    }
+  ],
+  "origin": "Box copy"
+}

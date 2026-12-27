@@ -1,0 +1,8 @@
+1360 dessert 6 6 ['Editing drive', 'Camera card']
+1360 jewelry 2 6 ['Camera card', 'Editing drive']
+1360 damaged 2 6 ['Camera card', 'Studio vault']
+1360 missing 2 5 ['Camera card', 'Editing drive']
+1360 judge, file tampering, PDF and routing passed
+390 damaged 6 6 ['Editing drive', 'Studio vault']
+390 missing 6 5 ['Camera card', 'Editing drive']
+390 judge, file tampering, PDF and routing passed

@@ -1,0 +1,10 @@
+archive
+destination
+.env*
+__pycache__/
+.venv/
+models/
+runs/
+private/
+.DS_Store
+*.zip

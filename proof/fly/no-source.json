@@ -1,0 +1,164 @@
+{
+  "id": "trial-no-source",
+  "noteRanking": [
+    [
+      5,
+      0.546
+    ],
+    [
+      4,
+      0.166
+    ],
+    [
+      1,
+      0.151
+    ],
+    [
+      2,
+      0.124
+    ],
+    [
+      3,
+      0.104
+    ],
+    [
+      0,
+      0.103
+    ]
+  ],
+  "inspectionOrder": [
+    6,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "verification": "SHA-256 of approved source bytes, rendered photo panel and normalized PDF text",
+  "approvedRenders": [
+    "889e57d7ba67eb0d0a7eea8f37086dc3c380c4e9db136c5ed9ddc831b1688cfb",
+    "a3594b89c0ac86c64184ea9417a59b54cb2237f02fa9df5059f01cbff8e4ad00",
+    "8d930425fb4e91ef82f4b41455c9d82ece679f5b57898ddc3b9a9243105ca3da",
+    "2b2399ea11cffb117b74e59600a1509cc4adffb9a6f6cd9a64cd651f77292a79",
+    "b1ecea5a0e7c9532a8b4dd4191062def6aee167ea559553f246b9179b672ffee",
+    "81bfa3191144277b8c5709fec25d446219e2ffcf7b118d55c1eac1ae7dc60885"
+  ],
+  "initialMatches": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+  ],
+  "finalMatches": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+  ],
+  "status": "blocked",
+  "summary": "5 of 6 pages verified. Delivery withheld.",
+  "beforePdf": "before.pdf",
+  "afterPdf": null,
+  "report": "report.json",
+  "pages": [
+    {
+      "title": "The Couple",
+      "before": "b0.jpg",
+      "after": "a0.jpg",
+      "source": "Working copy",
+      "decision": "Approved original and page match.",
+      "verified": true,
+      "observed": "3bf9732f1fb491b42f0dc0e4e3c37118f5c801786ecf2b1cab41f8541443ac46",
+      "expected": "3bf9732f1fb491b42f0dc0e4e3c37118f5c801786ecf2b1cab41f8541443ac46"
+    },
+    {
+      "title": "The Rings",
+      "before": "b1.jpg",
+      "after": null,
+      "source": null,
+      "decision": "No exact approved copy found. Request the original before release.",
+      "verified": false,
+      "observed": null,
+      "expected": "48f286c495745c0de5c0055a380d3a894c77d918ff127394e71ac51421ca8281"
+    },
+    {
+      "title": "The Bouquet",
+      "before": "b2.jpg",
+      "after": "a2.jpg",
+      "source": "Working copy",
+      "decision": "Approved original and page match.",
+      "verified": true,
+      "observed": "359de0db73f7f0a6098812ba1a3ae164d999ee9087b568c552422c71fbb3d266",
+      "expected": "359de0db73f7f0a6098812ba1a3ae164d999ee9087b568c552422c71fbb3d266"
+    },
+    {
+      "title": "The Vows",
+      "before": "b3.jpg",
+      "after": "a3.jpg",
+      "source": "Working copy",
+      "decision": "Approved original and page match.",
+      "verified": true,
+      "observed": "c97c8f2c612df1a346fa9193a5baa243bf36defa483883436c9b1177e4762abd",
+      "expected": "c97c8f2c612df1a346fa9193a5baa243bf36defa483883436c9b1177e4762abd"
+    },
+    {
+      "title": "The Reception",
+      "before": "b4.jpg",
+      "after": "a4.jpg",
+      "source": "Working copy",
+      "decision": "Approved original and page match.",
+      "verified": true,
+      "observed": "a04b14c33a76786216f90f3e71e0021bdd858aff872f4444624c0e1cabe19088",
+      "expected": "a04b14c33a76786216f90f3e71e0021bdd858aff872f4444624c0e1cabe19088"
+    },
+    {
+      "title": "The Cake",
+      "before": "b5.jpg",
+      "after": "a5.jpg",
+      "source": "Working copy",
+      "decision": "Approved original and page match.",
+      "verified": true,
+      "observed": "d774333e81de32af8fd578939eff7b246ba7acb0b2b72b99c2590afdd4c1306f",
+      "expected": "d774333e81de32af8fd578939eff7b246ba7acb0b2b72b99c2590afdd4c1306f"
+    }
+  ],
+  "events": [
+    "Loaded 6 approved page fingerprints.",
+    "Initial PDF opened. 5 of 6 pages match the approved render.",
+    "Box copy searched. 5 candidate files inspected.",
+    "Page 2: no trustworthy replacement. Delivery withheld.",
+    "Rendered and checked 6 output pages. No final PDF released."
+  ],
+  "notes": [
+    "Priority review: The Cake",
+    "Local MiniLM matched the note to album captions. Similarity only affects inspection order.",
+    "Title keywords set review order. Confirm any other instructions manually."
+  ],
+  "candidates": [
+    {
+      "file": "22f2df94ed21.jpg",
+      "sha256": "a04b14c33a76786216f90f3e71e0021bdd858aff872f4444624c0e1cabe19088"
+    },
+    {
+      "file": "54b33f525e5b.jpg",
+      "sha256": "d774333e81de32af8fd578939eff7b246ba7acb0b2b72b99c2590afdd4c1306f"
+    },
+    {
+      "file": "5de7728a0868.jpg",
+      "sha256": "c97c8f2c612df1a346fa9193a5baa243bf36defa483883436c9b1177e4762abd"
+    },
+    {
+      "file": "b3bd020b20e8.jpg",
+      "sha256": "359de0db73f7f0a6098812ba1a3ae164d999ee9087b568c552422c71fbb3d266"
+    },
+    {
+      "file": "c76bae6df899.jpg",
+      "sha256": "3bf9732f1fb491b42f0dc0e4e3c37118f5c801786ecf2b1cab41f8541443ac46"
+    }
+  ],
+  "origin": "Box copy"
+}

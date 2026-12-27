@@ -1,0 +1,86 @@
+{
+  "id": "blocked",
+  "requests": [
+    {
+      "reference": "The Rings",
+      "sha256": "a886b5b36e60957b95eb41e1a30f764e0829c8676663279fe8405fa98f889886",
+      "pages": [
+        1
+      ],
+      "action": "Locate original"
+    }
+  ],
+  "pdfSha256": null,
+  "noteRanking": [],
+  "inspectionOrder": [
+    1
+  ],
+  "hold": false,
+  "strategy": "Working files \u2192 Box",
+  "attempts": [
+    {
+      "label": "Working files",
+      "matches": 0,
+      "total": 1
+    },
+    {
+      "label": "Box",
+      "matches": 0,
+      "total": 1
+    }
+  ],
+  "verification": "Approved source bytes or explicitly permitted decoded RGB match plus PDF panel and text",
+  "approvedRenders": [
+    "e3c2086874b5f5db9821d3b5d203a801d4c691521a7e8bf546aca865ab272778"
+  ],
+  "initialMatches": [
+    true
+  ],
+  "finalMatches": [
+    false
+  ],
+  "status": "blocked",
+  "summary": "0 of 1 pages verified. Delivery withheld.",
+  "beforePdf": "before.pdf",
+  "afterPdf": null,
+  "report": "report.json",
+  "pages": [
+    {
+      "title": "The Rings",
+      "before": "b0.jpg",
+      "after": null,
+      "source": null,
+      "decision": "No approved replacement found.",
+      "trace": [
+        "Source bytes differ from the approved file.",
+        "Other pages: no original among 1 files.",
+        "Box: no original among 0 files.",
+        "Rendered proof differs."
+      ],
+      "verified": false,
+      "observed": "48f286c495745c0de5c0055a380d3a894c77d918ff127394e71ac51421ca8281",
+      "expected": "a886b5b36e60957b95eb41e1a30f764e0829c8676663279fe8405fa98f889886",
+      "basis": null,
+      "nextStep": "Request the approved original or add another archive."
+    }
+  ],
+  "events": [
+    "Loaded 1 approved page fingerprints.",
+    "Initial PDF opened. 1 of 1 pages match the approved render.",
+    "Box: searched 0 files, 1 pages unresolved.",
+    "Page 1: No approved replacement found.",
+    "Checked 1 output pages. No final PDF released."
+  ],
+  "notes": [],
+  "candidates": [],
+  "origin": "Box",
+  "transport": {
+    "listed": 6,
+    "selected": 0,
+    "skipped": 6,
+    "downloaded": 0,
+    "bytes": 0,
+    "avoidedBytes": 1198778,
+    "retries": 0
+  }
+}
