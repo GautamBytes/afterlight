@@ -1,13 +1,10 @@
-"""Render the competition edit locally on macOS using the existing recordings and Marius takes.
-Run from the project root with .venv/bin/python film_competition.py. Needs ffmpeg on PATH.
-The timeline is defined in whole frames. The approval sequence remains uncut at recorded speed.
-"""
+"""Render the 73-second Afterlight film from the dry voice and recorded demo."""
 import hashlib
 import json
 import math
 import subprocess
 import tempfile
-import wave
+
 from functools import lru_cache
 from pathlib import Path
 
@@ -22,20 +19,32 @@ PAPER='#fff8ed'
 EMBER='#ff794b'
 SOFT='#d8caca'
 NAME='Afterlight-competition'
-# Chapter, take, source timeline, word count and start of each caption.
 CUT=[
- ('The promise',3,1,('local',0.25,7.76),[(0,4),(2.2,4),(4.25,3),(5.55,4)]),
- ('The fault',3,2,('local',8.2,14.68),[(0,5),(1.8,5),(3.7,4),(5.6,4)]),
- ('Six-page rehearsal',5,3,('local',15,24),[(0,5),(1.4,4),(2.7,5),(4.3,5)]),
- ('Delivery gate',5,4,('local',25,34.95),[(0,5),(1.95,5),(3.25,4),(4.65,3)]),
- ('Your own album',3,8,('local',49.35,55.75),[(0,4),(1.25,5),(2.96,6)]),
- ('Fly / 3 new frames',5,1,('fly',3.30,12.84),[(0,5),(1.3,3),(2.1,7),(3.96,6)]),
- ('Box / 2 of 3',4,2,('fly',16.8,22.38),[(0,7),(2.33,4),(3.93,5)]),
- ('Recorded events',4,3,('log',),[(0,7),(2.0,4),(3.25,6),(4.84,4)]),
- ('Review queue',4,4,('fly',50.9,58.00),[(0,4),(1.65,3),(2.64,5),(4.35,7)]),
- ('First save / 1×',4,5,('fly',58,66.80),[(0,3),(1.09,5),(2.65,3),(3.61,5),(4.96,4)]),
- ('Box / readback',5,2,('check',),[(0,5),(1.92,3),(3.00,6)]),
- ('Afterlight',3,9,('close',),[(0,6),(1.85,2),(2.85,5)]),
+ (0,'Photo hunt',('cards',)),
+ (11,'Lost laptop',('local',7.8,14.8)),
+ (17.6,'Rehearsal',('local',15,24.1)),
+ (22.8,'Restored',('local',56.2,58.5)),
+ (24.8,'Fly + Box',('fly',3.3,12.84)),
+ (30.9,'Private run',('fly',16.8,22.4)),
+ (36.6,'Studio closed',('log',)),
+ (43.8,'Review',('fly',51,56.9)),
+ (50.8,'Approval / 1x',('fly',56.9,65.7)),
+ (59.6,'Readback',('check',)),
+ (65.5,'The album',('local',55.85,58.45)),
+ (68.9,'Afterlight',('close',)),
+]
+CAPTIONS=[
+ (0,"Quick!"),(.8,"Spot the mistake in this wedding album."),(3.12,"I'll give you a second."),
+ (5.3,"Yep!"),(6,"The rings made it in twice."),(7.96,"And the couple?"),(9,"They're missing from their own album!"),
+ (11,"The photographer lost her laptop."),(13,"Delivery's tomorrow."),(14.35,"So I built Afterlight to catch exactly this."),
+ (17.6,"It checks each page"),(18.95,"against the one they approved,"),(20.2,"finds the original in a backup, and..."),(22.8,"there they are!"),
+ (24.8,"But what if that photo really is gone?"),(27.35,"Watch what happens on a Fly Sprite"),(29.36,"connected to Box."),
+ (30.9,"Three photos, only two originals."),(33.3,"Afterlight stops the delivery."),(35,"Now I'll close the page."),
+ (36.6,"Here's the fun part."),(38.25,"I drop the missing photo"),(40,"into Box"),(41.05,"with a completely different name."),
+ (43.8,"It found it!"),(45.35,"The Sprite kept watching,"),(47,"pulled just that one file,"),(48.6,"and rebuilt all three pages."),
+ (50.8,"Now it's my call."),(52.35,"I hit approve,"),(53.5,"and Afterlight saves the album"),(55.63,"and a recovery report"),(57.1,"to a private folder in Box."),
+ (59.6,"I downloaded both files"),(61.1,"and checked them again."),(62.66,"Every byte matched."),(64.1,"Three for three!"),
+ (65.5,"The rings get one page."),(67,"The couple gets their portrait."),(68.9,"Try breaking the album yourself,"),(71.05,"with Afterlight!")
 ]
 def read(path):
     return json.loads(path.read_text())
@@ -77,7 +86,7 @@ def closing(t):
         d.polygon(pts,fill='#f75226')
     label(d,(720,420+24*(1-ease(t/.8))),'Afterlight','Georgia',134,BG,'mm')
     if t>.65:
-        label(d,(720,553+12*(1-ease((t-.65)/.5))),'Try the recovery drill.','Georgia Italic',50,'#81361f','mm')
+        label(d,(720,553+12*(1-ease((t-.65)/.5))),'Can you break it?','Georgia Italic',50,'#81361f','mm')
     label(d,(720,723),'FLY SPRITES    /    BOX    /    HACK-MAS 2026','Courier New Bold',24,BG,'mm')
     return im
 
@@ -127,35 +136,21 @@ def render(tmp):
     assert activity['events'][5].startswith('Fetched 1 original')
     log=[('01   WAITING',activity['events'][3]),('02   CHANGE','A renamed original arrived in Box.'),('03   RECOVERY','1 new download. All 3 pages checked again.')]
     report=[('01   PDF',f"{checks['pdf']['size']:,} bytes   /   exact file match"),('02   REPORT',f"{checks['json']['size']:,} bytes   /   exact file match"),('03   RENDER','All three approved pages verified.')]
-    frames=0
+    from albumcards import cards
+    frames=73*FPS
     chapters=[]
     subtitles=[]
     vtt=['WEBVTT\n']
-    with wave.open(str(tmp/'narration.wav'),'wb') as track:
-        track.setparams((1,2,48000,0,'NONE',''))
-        for idx,(title,cut,take,source,phrases) in enumerate(CUT):
-            path=ROOT/'voice'/f'cut{cut}'
-            sentence=read(path/'lines.json')[take-1]
-            with wave.open(str(path/f'{take:02}.wav'),'rb') as clip:
-                assert clip.getparams()[:3]==(1,2,48000)
-                pad=0.40 if idx!=9 else 0.12
-                count=math.ceil((clip.getnframes()/48000+pad+.22)*FPS) if idx!=9 else 220
-                track.writeframes(bytes(2*round(pad*48000)))
-                track.writeframes(clip.readframes(clip.getnframes()))
-                track.writeframes(bytes(2*((frames+count)*1920-track.tell())))
-            chapters.append((source,count))
-            words=sentence.split()
-            for j,(second,amount) in enumerate(phrases):
-                start=frames+(round((pad+second)*FPS) if j else 0)
-                end=frames+(round((pad+phrases[j+1][0])*FPS) if j+1<len(phrases) else count)
-                if j==len(phrases)-1:amount=len(words)
-                tokens=' '.join(words[:amount])
-                words=words[amount:]
-                assert tokens
-                print(stamp(start),tokens,flush=True)
-                subtitles.append((title,idx,start,end,tokens))
-                vtt.append(f'{stamp(start)} --> {stamp(end)}\n{tokens}\n')
-            frames+=count
+    subprocess.run(['ffmpeg','-v','error','-i',str(ROOT/'voice/joy/master.wav'),'-af','highpass=f=70,loudnorm=I=-15:TP=-1.6:LRA=8,aresample=48000','-ac','1',str(tmp/'narration.wav')],check=True)
+    for i,(t,title,src) in enumerate(CUT):
+        stop=CUT[i+1][0] if i+1<len(CUT) else 73
+        chapters.append((src,round(stop*FPS)-round(t*FPS)))
+    for j,(t,tokens) in enumerate(CAPTIONS):
+        start=round(t*FPS)
+        end=round(CAPTIONS[j+1][0]*FPS) if j+1<len(CAPTIONS) else frames
+        idx=max(i for i,cut in enumerate(CUT) if cut[0]<=t)
+        subtitles.append((CUT[idx][1],idx,start,end,tokens))
+        vtt.append(f'{stamp(start)} --> {stamp(end)}\n{tokens}\n')
     (OUT/f'{NAME}.vtt').write_text('\n'.join(vtt))
     cap=pipe(tmp/'sub.mp4',1600,90)
     for title,idx,start,end,tokens in subtitles:
@@ -174,29 +169,27 @@ def render(tmp):
             finish(proc)
             inputs+=['-i',str(file)]
             filters=''
-        elif label=='close':
-            file=tmp/'closing.mp4'
-            shots=59
+        elif label in ('cards','close'):
+            file=tmp/f'{label}.mp4'
             proc=pipe(file,1440,810)
-            for k in range(n-shots):
-                proc.stdin.write(closing(k/25).tobytes())
+            scene=cards if label=='cards' else closing
+            for k in range(n):
+                proc.stdin.write(scene(k/25).tobytes())
             finish(proc)
-            inputs+=['-ss','56.14','-t','2.36','-i',str(OUT/'Afterlight-live.mp4'),'-i',str(file)]
-            cmds.append(f'[{i}:v]crop=1728:972:96:0,scale=1440:810,setsar=1,format=yuv420p,setpts=PTS-STARTPTS[portrait]')
-            cmds.append(f'[portrait][{i+1}:v]concat=n=2:v=1:a=0,setsar=1[c{i}]')
-            continue
+            inputs+=['-i',str(file)]
+            filters=''
         else:
             _,start,end=src
             file=OUT/'Afterlight-live.mp4' if label=='local' else WATCH/'recording.webm'
             inputs+=['-ss',f'{start:.3f}','-t',f'{end-start:.3f}','-i',str(file)]
             filters='crop=1728:972:96:0,scale=1440:810,' if label=='local' else ''
-            speed=1 if i==9 else (n/25)/(end-start)
+            speed=1 if i==8 else (n/25)/(end-start)
             filters+=f'setpts=(PTS-STARTPTS)*{speed:.9f},'
         cmds.append(f'[{i}:v]{filters}fps=25,tpad=stop_mode=clone:stop_duration=1,trim=end_frame={n},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[c{i}]')
     m=len(chapters)
     cmds.append(''.join(f'[c{i}]' for i in range(m))+f'concat=n={m}:v=1:a=0,pad=1600:810:80:0:color=0x211922[top]')
-    cmds.append(f'[top][{m+1}:v]vstack=inputs=2:shortest=1,scale=1920:1080:flags=lanczos,format=yuv420p[v]')
-    subprocess.run(['ffmpeg','-v','error','-y',*inputs,'-i',str(tmp/'sub.mp4'),'-i',str(tmp/'narration.wav'),'-filter_complex',';'.join(cmds),'-map','[v]','-map',f'{m+2}:a','-c:v','libx264','-preset','veryfast','-crf','15','-c:a','aac','-b:a','160k','-movflags','+faststart','-t',str(frames/25),str(OUT/f'{NAME}.mp4')],check=True)
+    cmds.append(f'[top][{m}:v]vstack=inputs=2:shortest=1,scale=1920:1080:flags=lanczos,format=yuv420p[v]')
+    subprocess.run(['ffmpeg','-v','error','-y',*inputs,'-i',str(tmp/'sub.mp4'),'-i',str(tmp/'narration.wav'),'-filter_complex',';'.join(cmds),'-map','[v]','-map',f'{m+1}:a','-c:v','libx264','-preset','veryfast','-crf','15','-c:a','aac','-b:a','160k','-movflags','+faststart','-t',str(frames/25),str(OUT/f'{NAME}.mp4')],check=True)
     print('Seconds',frames/25)
 if __name__=='__main__':
     with tempfile.TemporaryDirectory() as work:

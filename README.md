@@ -2,7 +2,7 @@
 
 Can the photographer still deliver the album the couple approved? Afterlight rehearses that delivery in a clean workspace and checks a fresh PDF against a trusted proof.
 
-[Try the browser simulation](https://gautambytes.github.io/afterlight/) · [Watch the 82-second film](https://gautambytes.github.io/afterlight/media/story.mp4) · [Inspect the three-folder Fly + Box run](proof/multi/README.md)
+[Try the browser simulation](https://gautambytes.github.io/afterlight/) · [Watch the 73-second film](https://gautambytes.github.io/afterlight/media/story.mp4) · [Inspect the three-folder Fly + Box run](proof/multi/README.md)
 
 A private watch session can run without the studio page open for up to 20 checks, spaced 15 seconds apart. The photographer approves the final save.
 
