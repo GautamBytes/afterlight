@@ -4,7 +4,7 @@ const expectedPDF='81dfbdb66cc0d9172ed0e31f2d0c0a649657ddc0f34adf17901d4452262f0
 const originals=album.map(row=>Uint8Array.from(atob(row.data),c=>c.charCodeAt(0)));
 const source=album.map(row=>'data:image/jpeg;base64,'+row.data);
 const faultText={
-  missing:['Their portrait ','is missing.','The approved portrait is still in the preview. Switch to Damaged to see what’s missing, then choose a backup to search.'],
+  missing:['Their portrait ','is missing.','The working album lost a portrait. A backup has the right name, but can you trust it? Check the drive and the vault.'],
   swap:['Right filename. ','Wrong photo.','A copy of the tablescape replaced the portrait. The filenames still look right. Check the actual files.'],
   tamper:['Same portrait. ','One byte off.','A single byte changed in the working JPEG. It can look identical and still fail the exact approval check.']
 };
@@ -53,7 +53,19 @@ function show(next=stage,frame=index){
   });
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelector('figure').animate([{transform:'translateY(6px) rotate(-2deg)'},{transform:'rotate(-3deg)'}],{duration:245});
 }
+function recordStep(rev,label,detail,state='pass'){
+  if(rev!==revision)return;
+  const row=document.createElement('li'),title=document.createElement('strong');
+  title.textContent=label;
+  row.dataset.state=state;
+  row.append(title,document.createTextNode(detail));
+  row.style.setProperty('--order',el('path').childElementCount);
+  el('path').append(row);
+  el('steps').hidden=false;
+}
 function invalidate(){
+  el('steps').hidden=true;
+  el('path').replaceChildren();
   revision++;matched=false;
   if(changedURL)URL.revokeObjectURL(changedURL);
   if(el('fault').value==='tamper')changedURL=URL.createObjectURL(new Blob([damage()[1]],{type:'image/jpeg'}));
@@ -72,13 +84,15 @@ function invalidate(){
   el('fileStatus').textContent='';
 }
 function reset(){
-  el('fault').value='missing';el('archive').value='full';el('files').value='';
+  el('fault').value='missing';el('archive').value='retry';el('files').value='';
   el('log').open=el('add').open=false;
   invalidate();show('approved',1);
 }
 async function checkProof(blob,rev){
+  if(rev!==revision||!matched)return;
   if(blob.size!==3757912||await sha(await blob.arrayBuffer())!==expectedPDF)throw Error('Unrecognized PDF. Select the exact recorded album.');
   if(rev!==revision||!matched)return;
+  recordStep(rev,'Recorded proof verified','The PDF fingerprint matches the Box receipt.');
   el('download').href=URL.createObjectURL(blob);
   el('download').hidden=false;
   el('pickPdf').hidden=true;
@@ -86,6 +100,7 @@ async function checkProof(blob,rev){
 }
 function unlockError(e,rev){
   if(rev!==revision)return;
+  recordStep(rev,'Proof withheld','The saved PDF could not be verified.','stop');
   el('pdfState').textContent=e.message+' PDF remains locked.';
   el('pickPdf').hidden=false;
 }
@@ -105,6 +120,9 @@ async function run(){
       const ok=key===album[i].sha256;
       return {ok,key};
     }));
+    if(rev!==revision)return;
+    const gaps=recovered.filter(row=>!row.ok).length;
+    recordStep(rev,'Checked the working album', (recovered.length-gaps)+'/3 originals matched. '+(recovered[1].key?'The portrait differs from the approved copy.':'The portrait is missing.'),'check');
     recovered.forEach(({ok,key},i)=>log.push(album[i].file+' · '+(ok?'Verified working file':key?'Fingerprint mismatch':'Missing from working set')));
     const files=mode==='none'?Array.from(el('files').files):[];
     if(files.length>32||files.some(f=>f.size>12582912))throw Error('Use up to 32 photos, each under 12 MiB.');
@@ -114,14 +132,21 @@ async function run(){
       const broken=originals[1].slice();broken[15]^=1;
       candidates.push({name:'Drive / portrait.jpg',load:()=>broken},{name:'Vault / IMG_714.jpg',load:()=>originals[1]});
     }
-    let visits=0;
+    let visits=0,foundAt='';
     for(const candidate of candidates){
       if(rev!==revision)return;
       if(mode==='retry'&&visits===1)log.push('Drive copy failed verification. Searching the vault for the missing portrait.');
       const key=await sha(await candidate.load());visits++;
+      if(rev!==revision)return;
       const target=album.findIndex((row,i)=>row.sha256===key&&!recovered[i].ok);
       log.push(candidate.name+' · '+key.slice(0,12)+' · '+(target<0?'No missing frame matches':'Restored '+album[target].label));
-      if(target>=0)recovered[target]={ok:true,key};
+      if(mode==='retry'&&visits===1&&target<0)
+        recordStep(rev,'Rejected the drive copy','One byte differs. Searching the vault.','check');
+      if(target>=0){
+        recovered[target]={ok:true,key};
+        foundAt=candidate.name;
+        recordStep(rev,'Found the approved '+album[target].label.toLowerCase(),foundAt+' matches the saved fingerprint.');
+      }
       if(recovered.every(r=>r.ok))break;
     }
     if(rev!==revision)return;
@@ -133,8 +158,9 @@ async function run(){
     el('trace').replaceChildren(...log.map(text=>{const row=document.createElement('li');row.textContent=text;return row}));
     if(matched){
       headline('The portrait ','is back.');
+      el('pdfState').textContent='Checking the recorded PDF…';
       el('story').textContent='All three approved originals are accounted for. Compare the damaged frame with the restored one.';
-      el('reason').textContent='Search stopped once all three files matched. The portrait came from '+log.at(-1).split(' · ')[0]+'.';
+      el('reason').textContent='Search stopped once all three files matched. The portrait came from '+foundAt+'.';
       if(mode==='retry')el('reason').textContent='The drive copy differed by one byte. The vault contained the exact approved original under another name.';
       show('after',1);
       if(location.protocol==='file:'){
@@ -157,6 +183,7 @@ async function run(){
         await checkProof(await res.blob(),rev);
       }catch(e){unlockError(e,rev)}
     }else{
+      recordStep(rev,'Delivery blocked','No exact match after '+visits+' candidate checks.','stop');
       headline('Delivery ','blocked.');
       el('story').textContent='One approved original is still missing. The couple’s album stays locked.';
       el('reason').textContent='Try the backup drive or supply the exact approved portrait below.';
@@ -221,3 +248,66 @@ document.addEventListener('keydown', event => {
 document.querySelector('header').addEventListener('focusout', event => {
   if (!event.currentTarget.contains(event.relatedTarget)) setMenu(false);
 });
+
+(() => {
+  const repo = 'https://github.com/GautamBytes/afterlight/blob/main/proof/';
+  const cases = {
+    voice: {
+      label: 'Recorded transcription · Synthetic audio',
+      title: 'The couple is missing.',
+      text: 'Deepgram transcribed the note through Fly. After review, the studio flagged the ambiguity and withheld the PDF. The transcript cannot grant permission to deliver.',
+      result: 'Review required · No export',
+      links: [['Voice test and screenshot','voice-note.md'],['Compare three note decisions','decision-cases.json']]
+    },
+    watch: {
+      label: 'Private Sprite · Three photos',
+      title: 'Two out of three is a stop.',
+      text: 'Only two originals matched. The studio page closed. When a renamed file appeared in Box, the Sprite downloaded that one file, rechecked all three pages and queued the album for approval.',
+      result: 'One new download · Three matches',
+      links: [['Before the upload','watch/edition8/blocked.json'],['While the studio was closed','watch/edition8/away.json']]
+    },
+    route: {
+      label: 'Separate six-photo run · Controlled fault',
+      title: 'Try another archive.',
+      text: 'We deliberately damaged a temporary copy after it reached the Sprite. The agent rejected it, changed its route and found an intact copy in the third folder. No Box original was changed.',
+      result: 'Three folders · Six verified pages',
+      links: [['Three-folder test and receipts','multi/README.md'],['Local duplicate and retry tests','adaptive.md']]
+    },
+    approve: {
+      label: 'Private Sprite · Three photos',
+      title: 'The photographer decides.',
+      text: 'The test browser clicked Approve. Afterlight saved the proof and report to a private Box folder. Both files matched after an independent download, and all three pages passed the render check.',
+      result: 'Two files verified · No automatic release',
+      links: [['First save','watch/edition8/saved.json'],['Download comparison','watch/edition8/readback.json']]
+    }
+  };
+  const buttons = document.querySelectorAll('[data-proof]');
+  function present(button) {
+    const id = button.dataset.proof, item = cases[id];
+    for (const b of buttons) b.setAttribute('aria-pressed',String(b===button));
+    const decision = el('decision'), artifacts = el('artifacts');
+    decision.replaceChildren();
+    artifacts.replaceChildren();
+    function add(parent,tag,value) {
+      const node=document.createElement(tag);
+      node.textContent=value;
+      parent.append(node);
+      return node;
+    }
+    add(decision,'small',item.label);
+    add(decision,'h3',item.title);
+    if(id==='voice') add(decision,'blockquote','“The rings appear twice. Their portrait is gone.”');
+    add(decision,'p',item.text);
+    add(artifacts,'strong',item.result);
+    if(id==='voice') {
+      const player=add(artifacts,'audio','');
+      player.setAttribute('aria-label','Play the seven-second synthetic note');
+      player.controls=true;
+      player.preload='metadata';
+      player.src='media/note.wav';
+    }
+    for(const [title,path] of item.links) add(artifacts,'a',title+' ↗').href=repo+path;
+  }
+  for(const b of buttons) b.onclick=()=>present(b);
+  present(buttons[0]);
+})();

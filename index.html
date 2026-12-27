@@ -11,8 +11,8 @@
 <header><div class="bar wrap">
 <a class="brand" href="#top"><svg aria-hidden="true" width="43" height="42" viewBox="0 0 48 46" fill="none"><g stroke="currentColor" stroke-width="2"><circle cx="16" cy="26" r="13"/><circle cx="31" cy="26" r="13"/></g><path d="M24 0Q25 9 32 9Q25 10 24 18Q23 10 16 9Q23 9 24 0" fill="currentColor"/></svg>Afterlight</a>
 <button id="menu" aria-expanded="false" aria-controls="chapters" aria-label="Menu"><i></i><i></i></button>
-<nav id="chapters" aria-label="Main"><a href="#studio">Album rescue</a><a href="#real-album">Your photos</a><a href="#method">How it works</a><a href="#record">Fly + Box</a></nav>
-<a class="movie" href="#record"><span aria-hidden="true">▶</span> Watch film <small>1:13</small></a>
+<nav id="chapters" aria-label="Main"><a href="#studio">Album rescue</a><a href="#real-album">Your photos</a><a href="#method">How it works</a><a href="#evidence">Agent proof</a></nav>
+<a class="movie" href="#record"><span aria-hidden="true">▶</span> Watch film <small>1:19</small></a>
 </div></header>
 <section class="cover" aria-label="Mira and Jules wedding collection">
  <div class="gallery"><img id="coverPhoto" alt=""></div>
@@ -46,10 +46,11 @@
   <p class="lead" id="story">The wedding is over. The album is due tomorrow. Can you find the exact photo the couple approved?</p>
   <div class="options">
     <label>01 &nbsp; What went wrong?<select id="fault"><option value="missing">Missing original</option><option value="tamper">One byte changed</option><option value="swap">Wrong photo</option></select></label>
-    <label>02 &nbsp; Where to search<select id="archive"><option value="full">Backup drive</option><option value="retry">Damaged drive + vault</option><option value="partial">Incomplete drive</option><option value="none">My files only</option></select></label>
+    <label>02 &nbsp; Where to search<select id="archive"><option value="full">Backup drive</option><option value="retry" selected>Damaged drive + vault</option><option value="partial">Incomplete drive</option><option value="none">My files only</option></select></label>
   </div>
   <span id="description"></span>
-  <div class="actions"><button id="run">Run recovery <span>→</span></button><a id="download" download="Afterlight-recorded-proof.pdf" hidden>Download verified proof ↓</a></div>
+  <div class="actions"><button id="run">Run recovery <span>→</span></button><a id="download" download="Afterlight-recorded-proof.pdf" hidden>Download recorded proof ↓</a></div>
+  <section id="steps" aria-label="Recovery timeline" hidden><div class="edge">Browser checks · This run</div><ol id="path"></ol></section>
   <div id="explain" hidden><strong id="score"></strong><p id="reason"></p><p id="pdfState" role="status"></p><label id="pickPdf" hidden>Verify the supplied media/album.pdf <input type="file" id="pdf" accept=".pdf"></label></div>
   <details id="add"><summary>Test a copy of the sample portrait</summary>
     <p>Check a photo against the three approved originals. Try a renamed copy, or change its bytes. A personal photo from another album should fail.</p>
@@ -130,16 +131,28 @@
  <article><img alt="" data-shot="2"><h3>Check the album</h3><p>Afterlight rebuilds the pages and compares them with the previews. If a match is missing, delivery stops for review.</p></article>
  </div>
 </section>
+<section id="evidence" aria-labelledby="evidence-title">
+ <div class="kicker">Inside Afterlight · Recorded tests</div>
+ <h2 id="evidence-title">What did the agent <em>decide?</em></h2>
+ <p>Follow a decision from the original request to the delivery check. These records come from separate runs. No account or live connection is needed.</p>
+ <div class="journey" role="group" aria-label="Explore the recovery architecture">
+  <button data-proof="voice" aria-pressed="true" aria-controls="case"><small>Deepgram</small>Review a note</button>
+  <button data-proof="watch" aria-pressed="false" aria-controls="case"><small>Fly Sprite</small>Watch for changes</button>
+  <button data-proof="route" aria-pressed="false" aria-controls="case"><small>Box archives</small>Find a safe copy</button>
+  <button data-proof="approve" aria-pressed="false" aria-controls="case"><small>Photographer</small>Approve delivery</button>
+ </div>
+ <div id="case">
+  <div id="decision" aria-live="polite"></div>
+  <div id="artifacts"></div>
+ </div>
+ <div class="checks"><a href="media/uncut.webm">Uncut Fly session ↗</a><a href="media/receipt.json">Readback receipt ↗</a><a href="https://github.com/GautamBytes/afterlight/blob/main/proof/final-checks.md">Test report ↗</a><a href="https://github.com/GautamBytes/afterlight">Source code ↗</a></div>
+</section>
 <section id="record">
  <div>
  <div class="edge"><span class="lamp"></span> Recorded on a Fly Sprite</div>
  <h2>We left the page.<br><em>It kept watching.</em></h2>
  <p>Two files were in Box. The third arrived under a new name. The agent detected it, rebuilt the album and waited for approval before saving the PDF and report privately.</p>
  <p>Each private watch session checks Box up to 20 times, with 15 seconds between checks.</p>
- <a href="https://github.com/GautamBytes/afterlight/tree/main/proof/multi">Explore the three-folder run ↗</a>
- <a href="media/uncut.webm">See the uncut first save ↗</a>
- <a href="media/receipt.json">Read the receipt ↗</a>
- <a href="https://github.com/GautamBytes/afterlight/blob/main/proof/voice-note.md">See the Deepgram voice test ↗</a>
  </div>
  <video controls preload="none" playsinline aria-label="Narrated Afterlight demonstration" src="media/story.mp4"><track kind="captions" srclang="en" label="English" src="media/story.vtt"></video>
 </section>
