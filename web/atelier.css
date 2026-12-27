@@ -33,3 +33,15 @@ button.primary:hover{background:#622039;color:white}
 a.brand{color:var(--ink)}
 main nav .eyebrow{letter-spacing:.1em}
 @media(max-width:620px){.intro p,.headline p{font-size:20px}}
+
+@font-face{font-family:Vows;src:url('/judge/media/vows.woff2') format('woff2');font-display:swap}
+header .brand,header .logo,main nav .brand{font:400 clamp(32px,3.6vw,45px)/1 Vows,Georgia;letter-spacing:0;padding-top:7px;gap:9px}
+header .brand svg,header .logo svg,main nav .brand svg{margin-top:-6px}
+header{box-shadow:0 4px 22px #53223b09;border-bottom:1px solid #d9b98f}
+header nav [aria-current]:after{background:#903959;height:2px}
+footer.studio-end{text-transform:none;letter-spacing:normal;position:relative;background:radial-gradient(ellipse at 90% 0,#55243c,transparent 58%),#291324;padding:50px 5% 42px;gap:clamp(16px,3vw,54px)}
+footer.studio-end:before{content:"";position:absolute;inset:0 0 auto;height:8px;background:radial-gradient(circle at 50% 0,var(--paper) 6px,transparent 6.7px) center top/18px 8px repeat-x}
+.studio-end a:first-child{font:400 clamp(44px,5vw,72px)/1.25 Vows,Georgia;letter-spacing:0}
+.studio-end a:hover{color:var(--gold);text-underline-offset:6px}
+@media(max-width:900px){footer.studio-end{display:grid;grid-template-columns:1fr 1fr;justify-items:start;gap:14px}.studio-end a:first-child{grid-column:1/-1;width:auto}}
+@media(max-width:640px){header .brand,header .logo,main nav .brand{font-size:30px;gap:5px}}

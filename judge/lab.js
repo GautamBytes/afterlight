@@ -202,3 +202,21 @@ el('previous').onclick = () => turnPage(-1);
 el('next').onclick = () => turnPage(1);
 document.querySelectorAll('[data-shot]').forEach(img => img.src = source[img.dataset.shot]);
 turnPage(0);
+
+const menu = el('menu');
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+}
+menu.onclick = () => setMenu(menu.getAttribute('aria-expanded') !== 'true');
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    menu.focus();
+  }
+});
+document.querySelector('header').addEventListener('focusout', event => {
+  if (!event.currentTarget.contains(event.relatedTarget)) setMenu(false);
+});

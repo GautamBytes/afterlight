@@ -9,8 +9,9 @@
 <body id="top">
 <header><div class="bar wrap">
 <a class="brand" href="#top"><svg aria-hidden="true" width="43" height="42" viewBox="0 0 48 46" fill="none"><g stroke="currentColor" stroke-width="2"><circle cx="16" cy="26" r="13"/><circle cx="31" cy="26" r="13"/></g><path d="M24 0Q25 9 32 9Q25 10 24 18Q23 10 16 9Q23 9 24 0" fill="currentColor"/></svg>Afterlight</a>
-<nav aria-label="Main"><a href="#studio">Album rescue</a><a href="#method">How it works</a><a href="#record">Fly + Box</a></nav>
-<a class="movie" href="#record"><span>▶</span> Watch film</a>
+<button id="menu" aria-expanded="false" aria-controls="chapters" aria-label="Menu"><i></i><i></i></button>
+<nav id="chapters" aria-label="Main"><a href="#studio">Album rescue</a><a href="#method">How it works</a><a href="#record">Fly + Box</a></nav>
+<a class="movie" href="#record"><span aria-hidden="true">▶</span> Watch film <small>1:13</small></a>
 </div></header>
 <section class="cover" aria-label="Mira and Jules wedding collection">
  <div class="gallery"><img id="coverPhoto" alt=""></div>
@@ -81,7 +82,21 @@
 </section>
 </main>
 <footer class="closing"><div class="wrap">
- <div class="farewell"><a class="brand" href="#top"><svg aria-hidden="true" width="43" height="42" viewBox="0 0 48 46" fill="none"><g stroke="currentColor" stroke-width="2"><circle cx="16" cy="26" r="13"/><circle cx="31" cy="26" r="13"/></g><path d="M24 0Q25 9 32 9Q25 10 24 18Q23 10 16 9Q23 9 24 0" fill="currentColor"/></svg>Afterlight</a><a href="#studio">Rescue the album ↗</a><a href="#method">How it works</a><a href="https://github.com/GautamBytes/afterlight">Source code ↗</a><a href="#top">Back to top ↑</a></div>
- <div class="colophon"><span>Mira &amp; Jules is a fictional album made with photographs from separate weddings.</span><a href="CREDITS.md">Photography &amp; type credits</a></div>
+ <div class="farewell">
+  <div class="endmark"><a class="brand" href="#top"><svg aria-hidden="true" width="43" height="42" viewBox="0 0 48 46" fill="none"><g stroke="currentColor" stroke-width="2"><circle cx="16" cy="26" r="13"/><circle cx="31" cy="26" r="13"/></g><path d="M24 0Q25 9 32 9Q25 10 24 18Q23 10 16 9Q23 9 24 0" fill="currentColor"/></svg>Afterlight</a>
+   <p>Wedding album recovery</p>
+  </div>
+  <div class="bookmarks"><h3>The album</h3>
+   <a href="#studio">Rescue the album</a><a href="#method">How it works</a><a href="#record">Watch the film</a>
+  </div>
+  <div class="bookmarks"><h3>The project</h3>
+   <a href="https://github.com/GautamBytes/afterlight">Source code ↗</a>
+   <a href="media/receipt.json">Box receipt ↗</a><a href="CREDITS.md">Credits &amp; licenses</a>
+  </div>
+  <a class="keepsake" href="#top" aria-label="Return to the wedding gallery">
+   <img alt="" data-shot="0"><img alt="" data-shot="2"><span><img alt="" data-shot="1">Mira &amp; Jules</span>
+  </a>
+ </div>
+ <div class="colophon"><span>This fictional album features photographs from separate weddings.</span><a href="#top">Back to top <b>↑</b></a></div>
 </div></footer>
 </body></html>
