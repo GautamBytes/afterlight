@@ -3,19 +3,33 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Afterlight · The missing portrait</title>
 <meta name="description" content="Rehearse a wedding album rescue in your browser. Can you recover the approved portrait before delivery?">
-<meta name="theme-color" content="#f8f4eb">
+<meta name="theme-color" content="#fffaf1">
 <link rel="icon" href="data:,"><link rel="stylesheet" href="darkroom.css">
 <script defer src="album.js"></script><script defer src="lab.js"></script></head>
-<body>
+<body id="top">
 <header><div class="bar wrap">
-<a class="brand" href="#studio"><svg width="36" height="36" viewBox="-20 -20 40 40" aria-hidden="true"><defs><path id="ray" d="M-1-19 Q10-19 15-11 L3-6 L-3-6Z"/></defs><use href="#ray"/><use href="#ray" transform="rotate(60)"/><use href="#ray" transform="rotate(120)"/><use href="#ray" transform="rotate(180)"/><use href="#ray" transform="rotate(240)"/><use href="#ray" transform="rotate(300)"/></svg>Afterlight</a>
-<nav><a href="#studio">Rehearsal</a><a href="#record">Fly + Box</a></nav>
-<a class="movie" href="media/story.mp4"><span>▶</span> Watch demo</a>
+<a class="brand" href="#top"><svg aria-hidden="true" width="43" height="42" viewBox="0 0 48 46" fill="none"><g stroke="currentColor" stroke-width="2"><circle cx="16" cy="26" r="13"/><circle cx="31" cy="26" r="13"/></g><path d="M24 0Q25 9 32 9Q25 10 24 18Q23 10 16 9Q23 9 24 0" fill="currentColor"/></svg>Afterlight</a>
+<nav aria-label="Main"><a href="#studio">Album rescue</a><a href="#method">How it works</a><a href="#record">Fly + Box</a></nav>
+<a class="movie" href="#record"><span>▶</span> Watch film</a>
 </div></header>
+<section class="cover" aria-label="Mira and Jules wedding collection">
+ <div class="gallery"><img id="coverPhoto" alt=""></div>
+ <div class="wrap opening">
+  <div class="kicker">Wedding album recovery</div>
+  <h1>Every frame<br><em>they chose.</em></h1>
+  <p>A lost laptop. A wedding album due tomorrow. Find the exact portrait Mira and Jules approved, then check every page before delivery.</p>
+  <a class="begin" href="#studio">Rescue the album <span>↓</span></a>
+ </div>
+ <div class="folio wrap"><span class="signature">Mira &amp; Jules</span>
+  <div class="turn"><span id="scene" aria-live="polite"></span>
+   <button id="previous" aria-label="Previous photograph">←</button><button id="next" aria-label="Next photograph">→</button>
+  </div>
+ </div>
+</section>
 <main class="wrap" id="studio">
 <div id="hero">
  <section class="table" aria-label="Sample album">
-  <div class="edge"><span class="lamp"></span> Mira & Jules <span>Proof № 034</span></div>
+  <div class="edge"><span>Wedding collection</span><span>M &amp; J</span></div>
   <div class="prints">
    <div class="behind back"><img id="back" alt=""></div><div class="behind front"><img id="front" alt=""></div>
    <figure><div class="photo"><img id="image" alt=""><div id="void" hidden>File missing</div></div>
@@ -26,7 +40,7 @@
  </section>
  <section class="controls">
   <div class="edge"><span class="lamp"></span> Browser simulation <button id="reset">↺ Reset</button></div>
-  <h1 id="verdict" aria-live="polite">Their portrait <br>is <em>missing.</em></h1>
+  <h2 id="verdict" aria-live="polite">Their portrait <br>is <em>missing.</em></h2>
   <p class="lead" id="story">The wedding is over. The album is due tomorrow. Can you find the exact photo the couple approved?</p>
   <div class="options">
     <label>01 &nbsp; What went wrong?<select id="fault"><option value="missing">Missing original</option><option value="tamper">One byte changed</option><option value="swap">Wrong photo</option></select></label>
@@ -44,6 +58,15 @@
   <p class="fine">This browser simulation runs on your device without a live cloud connection. No files are uploaded. This rehearsal uses exact file fingerprints and unlocks the recorded PDF once all three sources and the PDF match.</p>
  </section>
 </div>
+<section id="method">
+ <div class="kicker">How it works</div>
+ <h2>From the first proof to <em>the final page.</em></h2>
+ <div class="steps">
+ <article><img alt="" data-shot="0"><h3>Keep the reference</h3><p>After the couple picks their photos, save a digital fingerprint of each original and a preview of each approved page.</p></article>
+ <article><img alt="" data-shot="1"><h3>Find the original</h3><p>Afterlight compares files by their contents. A renamed portrait can match. A different photo with the right name cannot.</p></article>
+ <article><img alt="" data-shot="2"><h3>Check the album</h3><p>Afterlight rebuilds the pages and compares them with the previews. If a match is missing, delivery stops for review.</p></article>
+ </div>
+</section>
 <section id="record">
  <div>
  <div class="edge"><span class="lamp"></span> Recorded on a Fly Sprite</div>
@@ -56,5 +79,9 @@
  </div>
  <video controls preload="none" playsinline aria-label="Narrated Afterlight demonstration" src="media/story.mp4"><track kind="captions" srclang="en" label="English" src="media/story.vtt"></video>
 </section>
-</main><footer class="wrap">Fictional album · Photographs from separate weddings <a href="CREDITS.md">Credits & licensing</a></footer>
+</main>
+<footer class="closing"><div class="wrap">
+ <div class="farewell"><a class="brand" href="#top"><svg aria-hidden="true" width="43" height="42" viewBox="0 0 48 46" fill="none"><g stroke="currentColor" stroke-width="2"><circle cx="16" cy="26" r="13"/><circle cx="31" cy="26" r="13"/></g><path d="M24 0Q25 9 32 9Q25 10 24 18Q23 10 16 9Q23 9 24 0" fill="currentColor"/></svg>Afterlight</a><a href="#studio">Rescue the album ↗</a><a href="#method">How it works</a><a href="https://github.com/GautamBytes/afterlight">Source code ↗</a><a href="#top">Back to top ↑</a></div>
+ <div class="colophon"><span>Mira &amp; Jules is a fictional album made with photographs from separate weddings.</span><a href="CREDITS.md">Photography &amp; type credits</a></div>
+</div></footer>
 </body></html>

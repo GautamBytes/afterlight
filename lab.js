@@ -4,7 +4,7 @@ const expectedPDF='81dfbdb66cc0d9172ed0e31f2d0c0a649657ddc0f34adf17901d4452262f0
 const originals=album.map(row=>Uint8Array.from(atob(row.data),c=>c.charCodeAt(0)));
 const source=album.map(row=>'data:image/jpeg;base64,'+row.data);
 const faultText={
-  missing:['Their portrait ','is missing.','The wedding is over. The album is due tomorrow. Can you find the exact photo the couple approved?'],
+  missing:['Their portrait ','is missing.','The approved portrait is still in the preview. Switch to Damaged to see what’s missing, then choose a backup to search.'],
   swap:['Right filename. ','Wrong photo.','A copy of the tablescape replaced the portrait. The filenames still look right. Check the actual files.'],
   tamper:['Same portrait. ','One byte off.','A single byte changed in the working JPEG. It can look identical and still fail the exact approval check.']
 };
@@ -186,3 +186,19 @@ el('run').onclick=run;el('reset').onclick=reset;
 
 document.querySelector('video').poster=source[1];
 reset();
+
+const collection = [1, 2, 0];
+let position = 0;
+function turnPage(step) {
+  position = (position + step + collection.length) % collection.length;
+  const page = collection[position];
+  el('coverPhoto').src = source[page];
+  el('coverPhoto').alt = album[page].label;
+  el('scene').textContent = '0' + (position + 1) + ' / 03   ·   ' + album[page].label;
+  if (step && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+    el('coverPhoto').animate([{opacity: .5}, {opacity: 1}], {duration: 380});
+}
+el('previous').onclick = () => turnPage(-1);
+el('next').onclick = () => turnPage(1);
+document.querySelectorAll('[data-shot]').forEach(img => img.src = source[img.dataset.shot]);
+turnPage(0);
