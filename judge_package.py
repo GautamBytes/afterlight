@@ -29,6 +29,7 @@ assets = [
     "media/display.woff2",
     "media/italic.woff2",
     "media/body.woff2",
+    "media/note.wav",
     "media/story.mp4",
     "media/story.vtt",
     "media/uncut.webm",

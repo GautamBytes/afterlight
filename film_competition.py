@@ -1,5 +1,7 @@
-"""Render the 73-second Afterlight film from the dry voice and recorded demo."""
+"""Render the 79-second Afterlight film from the dry voice and recorded demo."""
 import hashlib
+import wave
+from array import array
 import json
 import subprocess
 import tempfile
@@ -46,6 +48,18 @@ CAPTIONS=[
  (59.6,"I downloaded both files"),(61.1,"and checked them again."),(62.66,"Every byte matched."),(64.1,"Three for three!"),
  (65.5,"The rings get one page."),(67,"The couple gets their portrait."),(68.9,"Try breaking the album yourself,"),(71.05,"with Afterlight!")
 ]
+# The original voice-over resumes at 11 seconds after the two recorded examples.
+CUT = [CUT[0], (5.28,'Deepgram',('audio',)), (12.56,'Typed note',('hold',))] + [
+    (t+6,title,source) for t,title,source in CUT if t>=11]
+CAPTIONS = CAPTIONS[:3] + [
+    (5.28,'Luckily, she has a backup.'),
+    (7.52,'But look at the preview.'),
+    (9.4,'The rings appear twice.'),
+    (11.1,'Their portrait is gone.'),
+    (12.56,'[Separate typed instruction]'),
+    (14.72,'Afterlight stops the delivery.'),
+] + [(t+6,words) for t,words in CAPTIONS if t>=11]
+
 def read(path):
     return json.loads(path.read_text())
 def stamp(frame):
@@ -76,6 +90,30 @@ def plate(t,log,summary):
         label(d,(392+25*(1-p),y),line,'Arial',33)
     return im
 
+def note_scene(t,typed,waveform):
+    im=Image.new("RGB",(1440,810),BG)
+    d=ImageDraw.Draw(im)
+    label(d,(90,90),"SEPARATE TEST    /    TYPED CLIENT NOTE" if typed else "FLY SPRITE    /    DEEPGRAM NOVA-3    /    SYNTHETIC NOTE","Courier New Bold",26,EMBER)
+    label(d,(90,210),"Check first. Do not send." if typed else "A voice note needs review.","Georgia",73)
+    if typed:
+        lines=["“Please check the wedding rings first,", "and don't deliver until I confirm.”"]
+        for i,line in enumerate(lines):
+            label(d,(96,368+82*i),line,"Georgia Italic",56)
+        if t>.8:
+            label(d,(95,615),"01   /   Inspect the rings first","Arial Bold",38,EMBER)
+        if t>1.8:
+            label(d,(95,695),"02   /   Hold delivery. No PDF released.","Arial Bold",38,EMBER)
+    else:
+        for j,peak in enumerate(waveform):
+            x=95+j*7
+            y=round(4+peak*70)
+            d.rounded_rectangle((x,355-y,x+4,355+y),2,EMBER if j/len(waveform)<(t-.12)/7.04 else "#806477")
+        label(d,(95,490),"TRANSCRIPT    /    DRAFT ONLY","Courier New Bold",24,EMBER)
+        for j,line in enumerate(["Luckily, she has a backup. But look at the preview.", "The rings appear twice. Their portrait is gone."]):
+            label(d,(95,560+66*j),line,"Georgia Italic",43)
+        label(d,(95,733),"Review required    /    Approval withheld","Arial Bold",30,EMBER)
+    return im
+
 def subtitle(chap,idx,frame,total,start,end,words):
     im=Image.new('RGB',(1600,90),BG)
     d=ImageDraw.Draw(im)
@@ -99,7 +137,7 @@ def subtitle(chap,idx,frame,total,start,end,words):
             d.rounded_rectangle((x-5,y-24,x+w+5,y+23),8,EMBER)
         label(d,(x,y),word,'Arial Bold',37,BG if i==active else PAPER)
         x+=w+d.textlength(' ',font=font)
-    label(d,(1568,43),'RECORDED  /  FLY + BOX' if 620<=frame<1490 else 'Afterlight','Arial Bold' if 620<=frame<1490 else 'Georgia Italic',16 if 620<=frame<1490 else 27,SOFT,'rm')
+    label(d,(1568,43),'RECORDED  /  FLY + BOX' if 770<=frame<1640 else 'Afterlight','Arial Bold' if 770<=frame<1640 else 'Georgia Italic',16 if 770<=frame<1640 else 27,SOFT,'rm')
     d.rectangle((0,86,1600*(frame+1)/total,90),EMBER)
     return im
 
@@ -123,13 +161,29 @@ def render(tmp):
     log=[('01   WAITING',read(WATCH/'blocked.json')['message']),('02   CHANGE','A renamed original arrived in Box.'),('03   RECOVERY','1 new download. All 3 pages checked again.')]
     report=[('01   PDF',f"{checks['pdf']['size']:,} bytes   /   exact file match"),('02   REPORT',f"{checks['json']['size']:,} bytes   /   exact file match"),('03   RENDER','All three approved pages verified.')]
     from albumcards import cards
-    frames=73*FPS
+    frames=79*FPS
     chapters=[]
     subtitles=[]
     vtt=['WEBVTT\n']
-    subprocess.run(['ffmpeg','-v','error','-i',str(ROOT/'voice/joy/master.wav'),'-af','highpass=f=70,loudnorm=I=-15:TP=-1.6:LRA=8,aresample=48000','-ac','1',str(tmp/'narration.wav')],check=True)
+    audio=ROOT/'judge/media/note.wav'
+    receipt=read(OUT/'voice-result.json')
+    assert hashlib.sha256(audio.read_bytes()).hexdigest()==receipt['inputSha256']
+    review,hold,clear=read(OUT/'decision-cases.json')
+    assert receipt['draft']==review['note'] and review['policy']=='review' and review['held']
+    assert hold['firstInspection']==2 and hold['policy']=='hold' and not hold['exported']
+    with wave.open(str(audio)) as note:
+        samples=array('h',note.readframes(note.getnframes()))
+    peaks=[max(map(abs,samples[i*600:(i+1)*600])) for i in range(180)]
+    waveform=[(v/max(peaks))**.55 for v in peaks]
+    mix=("[0:a]highpass=f=70,loudnorm=I=-15:TP=-1.6:LRA=8,aresample=48000,aformat=channel_layouts=mono,asplit=3[a][b][c];"
+         "[a]atrim=end=5.28,afade=t=out:st=5.20:d=0.08[x];"
+         "[1:a]loudnorm=I=-16:TP=-2:LRA=7,aresample=48000,adelay=120,apad,atrim=duration=9.44[n];"
+         "[c]atrim=start=33.26:duration=1.64,asetpts=PTS-STARTPTS,afade=t=out:st=1.62:d=0.02,apad,atrim=duration=2.28[h];"
+         "[b]atrim=start=11,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.025[y];"
+         "[x][n][h][y]concat=n=4:v=0:a=1[out]")
+    subprocess.run(['ffmpeg','-v','error','-i',str(ROOT/'voice/joy/master.wav'),'-i',str(audio),'-filter_complex',mix,'-map','[out]','-ac','1',str(tmp/'narration.wav')],check=True)
     for i,(t,title,src) in enumerate(CUT):
-        stop=CUT[i+1][0] if i+1<len(CUT) else 73
+        stop=CUT[i+1][0] if i+1<len(CUT) else 79
         chapters.append((src,round(stop*FPS)-round(t*FPS)))
     for j,(t,tokens) in enumerate(CAPTIONS):
         start=round(t*FPS)
@@ -155,11 +209,12 @@ def render(tmp):
             finish(proc)
             inputs+=['-i',str(file)]
             filters=''
-        elif label=='cards':
+        elif label in ('cards','audio','hold'):
             file=tmp/f'{label}.mp4'
             proc=pipe(file,1440,810)
             for k in range(n):
-                proc.stdin.write(cards(k/25).tobytes())
+                image=cards(k/25) if label=='cards' else note_scene(k/25,label=='hold',waveform)
+                proc.stdin.write(image.tobytes())
             finish(proc)
             inputs+=['-i',str(file)]
             filters=''

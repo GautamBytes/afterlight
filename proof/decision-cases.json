@@ -1,0 +1,26 @@
+[
+  {
+    "input": "Deepgram draft replay",
+    "note": "Luckily, she has a backup. But look at the preview. The rings appear twice. Their portrait is gone.",
+    "firstInspection": 2,
+    "policy": "review",
+    "held": true,
+    "exported": false
+  },
+  {
+    "input": "Typed note",
+    "note": "Please check the wedding rings first, and don't deliver until I confirm.",
+    "firstInspection": 2,
+    "policy": "hold",
+    "held": true,
+    "exported": false
+  },
+  {
+    "input": "Typed note",
+    "note": "Please check the rings first.",
+    "firstInspection": 2,
+    "policy": "clear",
+    "held": false,
+    "exported": true
+  }
+]

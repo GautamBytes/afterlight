@@ -29,16 +29,23 @@ def test(browser, width):
     page.goto(URL + "/judge/")
     expect(q("#frames button")).to_have_count(3)
     page.screenshot(path=BASE / f"proof/judge-{width}.png", full_page=True)
-    q("#archive").select_option("retry")
+    expect(q("#archive")).to_have_value("retry")
     q("#run").click()
     expect(q("#download")).to_be_visible()
     expect(q("#reason")).to_contain_text("vault")
+    expect(q("#path strong")).to_have_text([
+        "Checked the working album", "Rejected the drive copy",
+        "Found the approved portrait", "Recorded proof verified"
+    ])
+    q("#steps").screenshot(path=BASE / f"proof/timeline-{width}.png",animations="disabled")
     expect(q("#trace")).to_contain_text("Searching the vault")
     for fault in ["missing", "swap", "tamper"]:
         q("#fault").select_option(fault)
         q("#archive").select_option("partial")
         q("#run").click()
         expect(q("#score")).to_contain_text("2/3")
+        expect(q("#path strong").last).to_have_text("Delivery blocked")
+        expect(q("#path")).not_to_contain_text("Recorded proof verified")
         expect(q("#download")).to_be_hidden()
         q("#archive").select_option("full")
         q("#run").click()
@@ -74,6 +81,8 @@ def test(browser, width):
         q("#reset").click()
         q("#run").click()
         expect(q("#pdfState")).to_contain_text("locked")
+        expect(q("#path strong").last).to_have_text("Proof withheld")
+        expect(q("#path")).not_to_contain_text("Recorded proof verified")
         expect(q("#download")).to_be_hidden()
         page.unroute("**/media/album.pdf")
     page.goto(URL + "/strategy.html")

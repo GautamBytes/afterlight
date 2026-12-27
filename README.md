@@ -1,14 +1,55 @@
 # Afterlight
 
-Can the photographer still deliver the album the couple approved? Afterlight rehearses that delivery in a clean workspace and checks a fresh PDF against a trusted proof.
+A photographer loses her laptop the night before delivery. The album still opens, but a second copy of the rings has replaced the couple’s portrait. **Afterlight finds the exact originals, rebuilds the approved pages and stops if it cannot prove a match.**
 
-[Build a PDF with your own photos](https://gautambytes.github.io/afterlight/#real-album) · [Watch the 73-second film](https://gautambytes.github.io/afterlight/media/story.mp4) · [Inspect the three-folder Fly + Box run](proof/multi/README.md)
+[Run the rescue](https://gautambytes.github.io/afterlight/#studio) · [Watch the 79-second film](https://gautambytes.github.io/afterlight/media/story.mp4) · [Explore the recorded decisions](https://gautambytes.github.io/afterlight/#evidence) · [Download the offline demo](https://gautambytes.github.io/afterlight/Afterlight-judge.zip)
 
-A private watch session can run without the studio page open for up to 20 checks, spaced 15 seconds apart. The photographer approves the final save.
+## Try it in a minute
+
+1. Click **Run recovery**. The first backup differs by one byte. The browser rejects it, finds a renamed match in the vault and checks the recorded PDF before unlocking it.
+2. Choose **Incomplete drive** and run again. Two of three originals match, so delivery stays locked.
+3. In **Your photos**, choose a layout and rebuild the sample. This generates a fresh PDF on your device. No signup or upload is needed.
+
+## What ran on Fly
+
+| Test | Decision | Evidence |
+| --- | --- | --- |
+| [Deepgram voice draft](proof/voice-note.md) | A seven-second synthetic note mentioned duplicate rings. The studio prioritized page two and withheld export pending review. | [Transcript](proof/voice-result.json) · [Review screen](proof/voice-draft.png) |
+| [Box archive watch](proof/watch/edition8/README.md) | The Sprite found the missing file while the page was closed. It fetched just that file and waited for approval. | [Uncut run](judge/media/uncut.webm) · [Readback](proof/watch/edition8/readback.json) |
+| [Three-folder recovery](proof/multi/README.md) | A deliberately damaged temporary copy triggered a different retrieval route. All six rendered pages matched. | [Recovered album](proof/multi/recovered.pdf) |
+
+The two connectors were tested separately. The public site runs the file checks locally and displays cloud evidence. It cannot access a private account.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    Voice["Optional voice note"] --> DG["Deepgram via Fly gateway"]
+    DG --> Draft["Review and append draft"]
+    Draft --> Policy["Client note policy"]
+    Typed["Typed instruction"] --> Policy
+    Policy -->|Hold or unresolved review| Block["Withhold proof"]
+    Policy -->|Permitted| Plan["Prioritize inspection"]
+    Ref["Trusted approval reference"] --> Plan
+    Plan --> Check["Check file fingerprints and render pages"]
+    subgraph Private["Private Fly Sprite"]
+        Watch["Bounded archive watch"] --> Fetch["Fetch missing originals"]
+        Fetch --> Check
+        Check -->|Mismatch| Retry["Try alternate copies"]
+        Retry -->|Available| Fetch
+        Check -->|Verified| Queue["Queue for approval"]
+    end
+    Box["Private Box folders via Fly gateway"] --> Watch
+    Retry -->|Exhausted| Block
+    Queue --> Approve["Photographer confirms"]
+    Approve --> Recheck{"Inventory unchanged?"}
+    Recheck -->|No| Watch
+    Recheck -->|Yes| Save["Save PDF and report to Box"]
+```
+
+A Sprite keeps the watch running after the browser closes, for up to 20 checks spaced 15 seconds apart. Box stores source files and private delivery copies. The Fly gateway keeps provider credentials off the Sprite. Deepgram is optional. A transcript cannot grant approval. [Compare the three decisions](proof/decision-cases.json) or [review verification results](proof/final-checks.md).
 
 [![Afterlight wedding album recovery](proof/atelier/cover.jpg)](https://gautambytes.github.io/afterlight/)
-
-[Download the offline demo](https://gautambytes.github.io/afterlight/Afterlight-judge.zip) · [View the updated studio](proof/atelier/compare.jpg)
 
 ## Try the recovery workflow
 
