@@ -1,0 +1,12 @@
+{
+  "draft": "Luckily, she has a backup. But look at the preview. The rings appear twice. Their portrait is gone.",
+  "policy": "review",
+  "hold": true,
+  "approval": false,
+  "download": false,
+  "clipSeconds": 7.04,
+  "model": "nova-3",
+  "gateway": "Fly Sprites Deepgram connector",
+  "inputSha256": "708e5915722c4453522b1ccdc9de1bbf33db21a191eee9166e192a478663f321",
+  "studioResponse": 200
+}

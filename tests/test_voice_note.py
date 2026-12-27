@@ -94,3 +94,25 @@ class VoiceTests(unittest.TestCase):
             self.assertNotIn("draft", result)
         self.response.status = 401
         self.assertEqual(self.request(wav())[0], 502)
+
+class SpriteVoiceTests(unittest.TestCase):
+    def test_gateway_injects_auth(self):
+        import voice_note
+        discovery = {"match":"connected", "connector":{"provider":"deepgram","gateway_base_url":"http://sprite.internal/connectors/deepgram"}}
+        with patch.dict(os.environ, AFTERLIGHT_DEEPGRAM="sprite", DEEPGRAM_API_KEY="never-forward"), patch("voice_note.subprocess.run") as run, patch("voice_note.http.client.HTTPConnection") as conn:
+            run.return_value.stdout = json.dumps(discovery)
+            response = conn.return_value.getresponse.return_value
+            response.status = 200
+            response.read.return_value = b'{"results":{"channels":[{"alternatives":[{"transcript":"Check the portrait."}]}]}}'
+            self.assertTrue(voice_note.enabled())
+            self.assertEqual(voice_note.transcribe(wav()), "Check the portrait.")
+            conn.assert_called_once_with("sprite.internal",timeout=15)
+            request = conn.return_value.request.call_args
+            self.assertTrue(request.args[1].startswith("/connectors/deepgram/v1/listen?"))
+            self.assertNotIn("Authorization", request.kwargs["headers"])
+            for url in ("https://example.org","http://sprite.internal/../box","http://sprite.internal/x?key=1"):
+                discovery["connector"]["gateway_base_url"] = url
+                run.return_value.stdout = json.dumps(discovery)
+                with self.assertRaises(ValueError):
+                    voice_note.transcribe(wav())
+            self.assertEqual(conn.call_count,1)

@@ -16,7 +16,7 @@ A private watch session can run without the studio page open for up to 20 checks
 2. Open the reference in a fresh tab and select the working copies. If one is missing, choose the backup files too. The browser checks file contents, puts the exact matches in approved order and generates a new screen-resolution PDF on your device. The reference contains fingerprints and layout. Keep it in trusted storage. Its checksum detects accidental edits but cannot prove who approved it.
 3. Review the preview and download the proof. A missing or changed original blocks export. The browser cannot regenerate lost pixels or replicate arbitrary print designs.
 
-The [new live run](proof/watch/edition8/README.md) shows the separate private Fly and Box workflow. The [adaptive recovery tests](proof/adaptive.md) cover damaged transfers. [Optional Deepgram drafts](proof/voice-note.md) are disabled by default and tested with a simulated provider only. The [usability test](proof/usability.md) stores no data remotely.
+The [new live run](proof/watch/edition8/README.md) shows the separate private Fly and Box workflow. The [adaptive recovery tests](proof/adaptive.md) cover damaged transfers. [Deepgram voice drafts](proof/voice-note.md) were tested through a second Fly connector on synthetic speech. Voice input is opt-in and private. The [usability test](proof/usability.md) stores no data remotely.
 
 ## Sample rehearsal
 

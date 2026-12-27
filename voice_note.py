@@ -5,12 +5,16 @@ import io
 import json
 import os
 import wave
+import subprocess
+from urllib.parse import urlsplit
 
 MAX_BYTES = 2 * 1024 * 1024
 MAX_SECONDS = 20
 
 
 def enabled():
+    if os.getenv("AFTERLIGHT_DEEPGRAM") == "sprite":
+        return True
     return os.getenv("AFTERLIGHT_DEEPGRAM") == "1" and bool(
         os.getenv("DEEPGRAM_API_KEY", "").strip()
     )
@@ -38,17 +42,38 @@ def clean_wav(data):
     return clip.getvalue()
 
 
+def gateway_path():
+    try:
+        result = subprocess.run(
+            ["sprite-env", "connectors", "find", "deepgram"],
+            capture_output=True, timeout=8, check=True,
+        )
+        discovery = json.loads(result.stdout)
+        connector = discovery["connector"]
+        url = urlsplit(connector["gateway_base_url"])
+        if (discovery["match"] == "connected" and connector["provider"] == "deepgram"
+                and url.scheme == "http" and url.netloc == "sprite.internal"
+                and not url.query and not url.fragment and ".." not in url.path.split("/")):
+            return url.path.rstrip("/")
+    except (subprocess.SubprocessError, OSError, KeyError, ValueError, TypeError, AttributeError):
+        pass
+    raise ValueError("Deepgram connector unavailable")
+
+
 def transcribe(clip):
-    connection = http.client.HTTPSConnection("api.deepgram.com", timeout=15)
+    headers = {"Content-Type": "audio/wav"}
+    if os.getenv("AFTERLIGHT_DEEPGRAM") == "sprite":
+        prefix = gateway_path()
+        connection = http.client.HTTPConnection("sprite.internal", timeout=15)
+    else:
+        prefix = ""
+        connection = http.client.HTTPSConnection("api.deepgram.com", timeout=15)
+        headers["Authorization"] = "Token " + os.environ["DEEPGRAM_API_KEY"].strip()
+    path = "/listen" if prefix.endswith("/v1") else "/v1/listen"
     try:
         connection.request(
-            "POST",
-            "/v1/listen?model=nova-3&language=en&punctuate=true",
-            body=clip,
-            headers={
-                "Content-Type": "audio/wav",
-                "Authorization": "Token " + os.environ["DEEPGRAM_API_KEY"].strip(),
-            },
+            "POST", prefix + path + "?model=nova-3&language=en&punctuate=true",
+            body=clip, headers=headers,
         )
         response = connection.getresponse()
         if response.status != 200:
