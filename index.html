@@ -5,12 +5,13 @@
 <meta name="description" content="Rehearse a wedding album rescue in your browser. Can you recover the approved portrait before delivery?">
 <meta name="theme-color" content="#fffaf1">
 <link rel="icon" href="data:,"><link rel="stylesheet" href="darkroom.css">
-<script defer src="album.js"></script><script defer src="lab.js"></script></head>
+<link rel="stylesheet" href="real.css">
+<script defer src="album.js"></script><script defer src="lab.js"></script><script defer src="real.js"></script><script defer src="trial.js"></script></head>
 <body id="top">
 <header><div class="bar wrap">
 <a class="brand" href="#top"><svg aria-hidden="true" width="43" height="42" viewBox="0 0 48 46" fill="none"><g stroke="currentColor" stroke-width="2"><circle cx="16" cy="26" r="13"/><circle cx="31" cy="26" r="13"/></g><path d="M24 0Q25 9 32 9Q25 10 24 18Q23 10 16 9Q23 9 24 0" fill="currentColor"/></svg>Afterlight</a>
 <button id="menu" aria-expanded="false" aria-controls="chapters" aria-label="Menu"><i></i><i></i></button>
-<nav id="chapters" aria-label="Main"><a href="#studio">Album rescue</a><a href="#method">How it works</a><a href="#record">Fly + Box</a></nav>
+<nav id="chapters" aria-label="Main"><a href="#studio">Album rescue</a><a href="#real-album">Your photos</a><a href="#method">How it works</a><a href="#record">Fly + Box</a></nav>
 <a class="movie" href="#record"><span aria-hidden="true">▶</span> Watch film <small>1:13</small></a>
 </div></header>
 <section class="cover" aria-label="Mira and Jules wedding collection">
@@ -19,7 +20,7 @@
   <div class="kicker">Wedding album recovery</div>
   <h1>Every frame<br><em>they chose.</em></h1>
   <p>A lost laptop. A wedding album due tomorrow. Find the exact portrait Mira and Jules approved, then check every page before delivery.</p>
-  <a class="begin" href="#studio">Rescue the album <span>↓</span></a>
+  <div class="start-links"><a class="begin" href="#studio">Rescue the album <span>↓</span></a><a href="#real-album">Build your own PDF ↗</a></div>
  </div>
  <div class="folio wrap"><span class="signature">Mira &amp; Jules</span>
   <div class="turn"><span id="scene" aria-live="polite"></span>
@@ -50,7 +51,7 @@
   <span id="description"></span>
   <div class="actions"><button id="run">Run recovery <span>→</span></button><a id="download" download="Afterlight-recorded-proof.pdf" hidden>Download verified proof ↓</a></div>
   <div id="explain" hidden><strong id="score"></strong><p id="reason"></p><p id="pdfState" role="status"></p><label id="pickPdf" hidden>Verify the supplied media/album.pdf <input type="file" id="pdf" accept=".pdf"></label></div>
-  <details id="add"><summary>Try your own files</summary>
+  <details id="add"><summary>Test a copy of the sample portrait</summary>
     <p>Check a photo against the three approved originals. Try a renamed copy, or change its bytes. A personal photo from another album should fail.</p>
     <a id="sample" download="portrait.jpg">Get approved original ↓</a>
     <input id="files" type="file" multiple accept="image/jpeg,image/png"><p id="fileStatus"></p>
@@ -59,6 +60,67 @@
   <p class="fine">This browser simulation runs on your device without a live cloud connection. No files are uploaded. This rehearsal uses exact file fingerprints and unlocks the recorded PDF once all three sources and the PDF match.</p>
  </section>
 </div>
+<section id="real-album" aria-labelledby="real-title">
+ <div class="kicker">Private workspace · On this device</div>
+ <h2 id="real-title">Your photos, <em>your proof.</em></h2>
+ <p>Build a fresh PDF right here. Afterlight matches exact originals in approved order, even when someone renames them. No photos leave this browser.</p>
+ <div class="proof-desk">
+  <div class="proof-tools">
+   <label for="real-layout">Page layout</label>
+   <select id="real-layout">
+    <option value="pair">Two photos per spread</option>
+    <option value="portrait">Portrait · one per page</option>
+    <option value="square">Square · one per page</option>
+   </select>
+   <button id="real-demo" type="button">Rebuild the sample album <span>→</span></button>
+   <details id="real-own">
+    <summary>Use your own JPEGs</summary>
+    <label for="real-originals">Approved originals · 1 to 12</label>
+    <p>Choose a layout first. Photos follow filename order. Each JPEG must be under 12 MiB and 24 megapixels.</p>
+    <input type="file" id="real-originals" accept="image/jpeg" multiple>
+    <button type="button" id="real-create">Approve order &amp; layout</button>
+    <label for="real-open">Or open a saved reference</label>
+    <input type="file" id="real-open" accept=".json">
+    <p>Keep a trusted copy of the reference separately. It contains fingerprints and layout, without images or filenames.</p>
+   </details>
+   <a id="real-reference" hidden download="Afterlight-reference.json">Save reference ↓</a>
+   <div id="real-sources" hidden>
+    <label for="real-work">Working JPEGs</label>
+    <input id="real-work" type="file" accept="image/jpeg" multiple>
+    <label for="real-backup">Backup JPEGs</label>
+    <input id="real-backup" type="file" accept="image/jpeg" multiple>
+    <p>Matching starts automatically. You can select up to 48 files across both sets.</p>
+   </div>
+   <button id="real-clear" type="button">Clear workspace</button>
+  </div>
+  <div class="proof-book">
+   <div id="real-preview"><div class="proof-placeholder"><img alt="" data-shot="1"><img alt="" data-shot="2"></div></div>
+   <strong id="real-status" role="status">Ready to build a new proof</strong>
+   <p id="real-detail">The sample uses two working files and a renamed backup. Try it, then change the layout.</p>
+   <a id="real-save" hidden download="Afterlight-proof.pdf">Download new PDF ↓</a>
+   <details id="real-log" hidden><summary>Where each photo came from</summary><ol id="real-trail"></ol></details>
+  </div>
+ </div>
+ <p class="fine">A screen-resolution proof for review. Original files stay untouched. Saving the PDF or reference creates a local copy. Clear the workspace when you finish.</p>
+</section>
+
+<details id="trial">
+ <summary>Take a two-minute recovery test</summary>
+ <p>Imagine you’ve lost the laptop. Use the sample photos to find out whether the incomplete drive alone can restore the album. Then rescue the album using the vault and download a new square proof above.</p>
+ <p class="fine">This optional test tracks time and completed steps only in this tab. The report excludes photos, file names and identifiers. Nothing is sent.</p>
+ <button id="trial-start">Start test</button>
+ <div id="trial-panel" hidden>
+  <ol id="trial-progress" aria-live="polite"></ol>
+  <label>Could you deliver from the incomplete drive alone?
+   <select id="trial-answer"><option value="">Choose an answer</option><option value="yes">Yes</option><option value="no">No</option><option value="unsure">I’m not sure</option></select>
+  </label>
+  <label>How easy was recovery?
+   <select id="trial-ease"><option value="">Rate the task</option><option value="1">1 · Very difficult</option><option>2</option><option>3</option><option>4</option><option value="5">5 · Very easy</option></select>
+  </label>
+  <button id="trial-end">Finish test</button> <button id="trial-cancel">Clear test</button>
+  <p id="trial-result" role="status"></p><a id="trial-file" hidden download="afterlight-usability.json">Save local report ↓</a>
+ </div>
+</details>
 <section id="method">
  <div class="kicker">How it works</div>
  <h2>From the first proof to <em>the final page.</em></h2>
@@ -87,7 +149,7 @@
    <p>Wedding album recovery</p>
   </div>
   <div class="bookmarks"><h3>The album</h3>
-   <a href="#studio">Rescue the album</a><a href="#method">How it works</a><a href="#record">Watch the film</a>
+   <a href="#studio">Rescue the album</a><a href="#real-album">Build your own PDF</a><a href="#method">How it works</a><a href="#record">Watch the film</a>
   </div>
   <div class="bookmarks"><h3>The project</h3>
    <a href="https://github.com/GautamBytes/afterlight">Source code ↗</a>

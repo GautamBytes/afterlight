@@ -1,0 +1,23 @@
+#real-album{border-top:1px solid var(--line);padding:56px 0;scroll-margin-top:16px}
+#real-title{font-size:clamp(44px,5vw,74px);margin:16px 0}
+#real-album>p{max-width:68ch;color:var(--muted)}
+#real-album .proof-desk{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);border:1px solid var(--line);margin:30px 0 16px;background:#fffdfa}
+.proof-tools,.proof-book{min-width:0;padding:clamp(19px,3.4vw,48px);overflow-wrap:anywhere}
+.proof-tools label{font-weight:650;font-size:14px}
+.proof-tools p,.proof-book p{font-size:14px;line-height:1.6;margin:7px 0 12px}
+.proof-tools p{color:var(--muted)}
+.proof-tools input{display:block;margin:10px 0 18px;width:100%}
+.proof-tools button,#real-save{display:flex;width:100%;border-radius:30px;padding:13px 18px;margin:15px 0;background:var(--rust);color:white;font-size:15px;font-weight:650;align-items:center;gap:12px;justify-content:center}
+.proof-tools #real-clear{font-size:13px;background:transparent;color:var(--rust);justify-content:start;padding:10px 0;margin-bottom:0;width:auto;text-decoration:underline;text-underline-offset:5px}
+#real-reference{display:inline-block;margin:16px 0;color:var(--rust);font-weight:600}
+.proof-book{background:linear-gradient(140deg,#52293f,#291324);color:var(--paper);text-align:center;align-content:center}
+#real-preview{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:18px}
+#real-preview canvas,.proof-placeholder{width:min(47%,240px);height:auto;align-self:center;box-shadow:0 4px 14px #18041560}
+.proof-placeholder{width:min(90%,364px);display:flex;padding:11px;gap:8px;transform:rotate(-3deg);background:var(--paper);margin:8px 0 16px}
+.proof-placeholder img{width:calc(50% - 4px);height:auto;aspect-ratio:1.2;object-fit:cover}
+#real-status{font:italic 550 clamp(26px,2.6vw,38px)/1.15 var(--serif);color:var(--gold)}
+#real-save{width:max-content;max-width:100%;margin:16px auto;background:var(--gold);color:var(--ink);text-decoration:none}
+#real-log{border:0}
+#real-trail{text-align:left}
+@media(max-width:760px){#real-album .proof-desk{grid-template-columns:minmax(0,1fr)}#real-album{padding:34px 0}}
+#real-preview ol{padding-left:24px;text-align:left;max-width:100%}

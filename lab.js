@@ -126,6 +126,7 @@ async function run(){
     }
     if(rev!==revision)return;
     matched=recovered.every(r=>r.ok);
+    document.dispatchEvent(new CustomEvent('afterlight:checked',{detail:{mode,matched}}));
     const n=recovered.filter(r=>r.ok).length;
     el('score').textContent=n+'/3 verified · '+visits+' of '+candidates.length+' candidates checked';
     el('after').disabled=!matched;
