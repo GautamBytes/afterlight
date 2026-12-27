@@ -147,9 +147,14 @@
     c.fillText('Afterlight',44,49);
     c.font = '20px sans-serif';
     c.fillText('ALBUM PROOF   /   ' + String(number).padStart(2,'0'),44,height-31);
-    const blob = await new Promise(resolve=>page.toBlob(resolve,'image/jpeg',.93));
-    if (blob?.type !== 'image/jpeg') throw Error('This browser could not encode a proof page.');
-    return {width,height,bytes:new Uint8Array(await blob.arrayBuffer()),page};
+    // Chrome may defer toBlob for seconds while scrolling. These proofs are bounded to 1.5 MP per page.
+    const prefix = 'data:image/jpeg;base64,';
+    const image = page.toDataURL('image/jpeg',.93);
+    if (!image.startsWith(prefix)) throw Error('This browser could not encode a proof page.');
+    const encoded = image.slice(prefix.length);
+    const bytes = Uint8Array.fromBase64 ? Uint8Array.fromBase64(encoded)
+      : Uint8Array.from(atob(encoded), ch => ch.charCodeAt(0));
+    return {width,height,bytes,page};
   }
 
   async function recover(token, work, backups) {
