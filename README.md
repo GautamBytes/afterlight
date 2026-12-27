@@ -2,7 +2,7 @@
 
 Can the photographer still deliver the album the couple approved? Afterlight rehearses that delivery in a clean workspace and checks a fresh PDF against a trusted proof.
 
-[Try the browser simulation](https://gautambytes.github.io/afterlight/) · [Watch the 73-second film](https://gautambytes.github.io/afterlight/media/story.mp4) · [Inspect the three-folder Fly + Box run](proof/multi/README.md)
+[Build a PDF with your own photos](https://gautambytes.github.io/afterlight/#real-album) · [Watch the 73-second film](https://gautambytes.github.io/afterlight/media/story.mp4) · [Inspect the three-folder Fly + Box run](proof/multi/README.md)
 
 A private watch session can run without the studio page open for up to 20 checks, spaced 15 seconds apart. The photographer approves the final save.
 
@@ -10,11 +10,19 @@ A private watch session can run without the studio page open for up to 20 checks
 
 [Download the offline demo](https://gautambytes.github.io/afterlight/Afterlight-judge.zip) · [View the updated studio](proof/atelier/compare.jpg)
 
-## Start here
+## Try the recovery workflow
+
+1. Open **Your photos** and choose a portrait, square or paired layout. Rebuild the sample, or choose up to twelve approved JPEGs and save the reference separately.
+2. Open the reference in a fresh tab and select the working copies. If one is missing, choose the backup files too. The browser checks file contents, puts the exact matches in approved order and generates a new screen-resolution PDF on your device. The reference contains fingerprints and layout. Keep it in trusted storage. Its checksum detects accidental edits but cannot prove who approved it.
+3. Review the preview and download the proof. A missing or changed original blocks export. The browser cannot regenerate lost pixels or replicate arbitrary print designs.
+
+The [new live run](proof/watch/edition8/README.md) shows the separate private Fly and Box workflow. The [adaptive recovery tests](proof/adaptive.md) cover damaged transfers. [Optional Deepgram drafts](proof/voice-note.md) are disabled by default and tested with a simulated provider only. The [usability test](proof/usability.md) stores no data remotely.
+
+## Sample rehearsal
 
 [Competition film](proof/Afterlight-competition.mp4) · [Captions](proof/Afterlight-competition.vtt) · [Standalone demo](judge/index.html) · [Film credits](proof/film-credits.md)
 
-Open judge/index.html in Chrome without a server. Choose Damaged drive + vault to see a rejected copy followed by an exact match. Choose Incomplete drive to see delivery blocked. The browser hashes actual bytes and checks the saved PDF. It does not run the Python model, create a new album, or connect to a cloud account. The approved samples and recorded PDF are public demonstration materials in the bundle. This is a verification exercise, not access control.
+Open judge/index.html in Chrome without a server. Choose Damaged drive + vault to see a rejected copy followed by an exact match. Choose Incomplete drive to see delivery blocked. This first rehearsal checks real file bytes and unlocks the recorded PDF. The separate Your photos workspace generates a new PDF. Neither connects to a cloud account. The approved samples and recorded PDF are public demonstration materials in the bundle. This is a verification exercise, not access control.
 
 ## Reproduce a decision
 
@@ -87,4 +95,4 @@ The last command needs Chrome and a running studio. The evidence builder rerende
 
 ## Verification boundary
 
-Afterlight expects a trusted, intact approval manifest. It verifies exact source bytes, a rendered photo panel at 72 dpi, page count and order, and normalized PDF text. It produces a fixed-layout proof with one image per page. It does not audit arbitrary client PDFs, infer consent from an image, reconstruct missing pixels or assess print quality. Changed RGB pixels still fail even if metadata changes are permitted. The optional RGB mode does not certify ICC color profiles or print fidelity. Different rendering libraries can require revalidation. The embedding model only prioritizes inspection. Explicit rule-based holds can stop delivery. Human review is required for instructions that change the approved selection. Evidence files are reproducible records, not independent attestations from Fly or Box.
+The Python studio expects a trusted, intact approval manifest. It verifies exact source bytes, a rendered photo panel at 72 dpi, page count and order, and normalized PDF text. It produces a fixed-layout proof with one image per page. It does not audit arbitrary client PDFs, infer consent from an image, reconstruct missing pixels or assess print quality. Changed RGB pixels still fail even if metadata changes are permitted. The optional RGB mode does not certify ICC color profiles or print fidelity. Different rendering libraries can require revalidation. The embedding model only prioritizes inspection. Explicit rule-based holds can stop delivery. Human review is required for instructions that change the approved selection. Evidence files are reproducible records, not independent attestations from Fly or Box.

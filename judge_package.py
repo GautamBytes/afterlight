@@ -11,13 +11,16 @@ root = Path(__file__).resolve().parent
 source = root / "judge"
 out = root / "Afterlight-judge.zip"
 pdf = (source / "media/album.pdf").read_bytes()
-assert pdf == (root / "proof/watch/session/album.pdf").read_bytes()
+assert pdf == (root / "proof/watch/edition8/album.pdf").read_bytes()
 (source / "offline-proof.js").write_text(
     "window.recordedProof='" + base64.b64encode(pdf).decode() + "';"
 )
 assets = [
     "index.html",
     "darkroom.css",
+    "real.css",
+    "real.js",
+    "trial.js",
     "lab.js",
     "album.js",
     "offline-proof.js",

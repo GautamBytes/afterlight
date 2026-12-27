@@ -174,12 +174,26 @@ def fetch_box(
     folder_id: str,
     destination: Path,
     *,
-    wanted_sha1: set[str] | None = None,
+    wanted_sha1: set[str] | dict[str, str] | None = None,
     evidence: dict[str, int] | None = None,
 ) -> list[str]:
-    """Fetch JPEG candidates into a new directory under a trusted private parent."""
+    """Import atomically, or isolate rejected copies for a watch with approved digests.
+
+    A watch maps each Box SHA-1 hint to its required SHA-256 fingerprint.
+    Ordinary imports provide a set of hints or no filter and remain all-or-nothing.
+    """
     if not isinstance(folder_id, str) or not _ID.fullmatch(folder_id):
         raise BoxError("Specify a dedicated non-root Box folder ID.")
+    approved = None
+    if isinstance(wanted_sha1, dict):
+        if not all(
+            isinstance(hint, str) and re.fullmatch("[0-9a-f]{40}", hint)
+            and isinstance(key, str) and re.fullmatch("[0-9a-f]{64}", key)
+            for hint, key in wanted_sha1.items()
+        ):
+            raise BoxError("Invalid approved photo fingerprints.")
+        approved = wanted_sha1
+        wanted_sha1 = set(approved)
     if wanted_sha1 is not None:
         if not isinstance(wanted_sha1, (set, frozenset)) or not all(
             isinstance(h, str) and re.fullmatch(r"[0-9A-Fa-f]{40}", h)
@@ -196,6 +210,10 @@ def fetch_box(
         avoidedBytes=0,
         retries=0,
     )
+    accepted = []
+    verified = set()
+    if approved is not None:
+        counts.update(rejectedCopies=0, redundantCopies=0)
     try:
         if destination.exists() or destination.is_symlink():
             raise BoxError("Box import needs a new directory.")
@@ -210,6 +228,10 @@ def fetch_box(
             stage = Path(scratch) / "candidates"
             stage.mkdir(mode=0o700)
             for name, file_id, size, checksum in items:
+                if checksum in verified:
+                    counts["redundantCopies"] += 1
+                    counts["avoidedBytes"] += size
+                    continue
                 data = _get(
                     f"{base}/files/{file_id}/content",
                     size,
@@ -217,22 +239,31 @@ def fetch_box(
                     counts,
                     download=True,
                 )
+                counts["downloaded"] += 1
+                counts["bytes"] += len(data)
                 if (
                     len(data) != size
                     or not data.startswith(b"\xff\xd8\xff")
                     or hashlib.sha1(data, usedforsecurity=False).hexdigest() != checksum
                 ):
-                    raise BoxError("Incomplete, changed or invalid Box JPEG candidate.")
+                    if approved is None:
+                        raise BoxError("Incomplete, changed or invalid Box JPEG candidate.")
+                    counts["rejectedCopies"] += 1
+                    continue
+                if approved is not None:
+                    if hashlib.sha256(data).hexdigest() != approved[checksum]:
+                        counts["rejectedCopies"] += 1
+                        continue
+                    verified.add(checksum)
                 with (stage / name).open("xb") as output:
                     output.write(data)
-                counts["downloaded"] += 1
-                counts["bytes"] += size
+                accepted.append(name)
             if destination.exists() or destination.is_symlink():
                 raise BoxError("Destination appeared during Box import.")
             stage.rename(destination)
         if evidence is not None:
             evidence.update(counts)
-        return sorted(item.name for item in items)
+        return sorted(accepted)
     except BoxError:
         raise
     except (

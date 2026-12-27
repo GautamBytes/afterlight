@@ -1,0 +1,73 @@
+{
+  "phase": "queued",
+  "message": "All pages match. Waiting for human approval.",
+  "active": true,
+  "checks": 3,
+  "remaining": 17,
+  "run": "f0c9f6c6f17b4cb7b4853f8e749aa5fd",
+  "total": 3,
+  "matched": 3,
+  "downloaded": 3,
+  "pages": [
+    {
+      "title": "01.Table",
+      "verified": true,
+      "before": "/desk-files/f0c9f6c6f17b4cb7b4853f8e749aa5fd/b0.jpg",
+      "after": "/desk-files/f0c9f6c6f17b4cb7b4853f8e749aa5fd/a0.jpg",
+      "decision": "Approved source retained."
+    },
+    {
+      "title": "02.Portrait",
+      "verified": true,
+      "before": "/desk-files/f0c9f6c6f17b4cb7b4853f8e749aa5fd/b1.jpg",
+      "after": "/desk-files/f0c9f6c6f17b4cb7b4853f8e749aa5fd/a1.jpg",
+      "decision": "Approved source retained."
+    },
+    {
+      "title": "03.Flowers",
+      "verified": true,
+      "before": "/desk-files/f0c9f6c6f17b4cb7b4853f8e749aa5fd/b2.jpg",
+      "after": "/desk-files/f0c9f6c6f17b4cb7b4853f8e749aa5fd/a2.jpg",
+      "decision": "Approved source retained."
+    }
+  ],
+  "events": [
+    "Reference loaded. Monitoring on the Sprite.",
+    "Initial inventory.",
+    "Archive 1 \u00b7 2 accepted, 0 rejected. One archive can fill the available gaps.",
+    "Fetched 2 original(s). Rechecked all 3 pages.",
+    "2/3 verified. Waiting for missing originals.",
+    "Box changed. Previous approval queue invalidated.",
+    "Archive 1 \u00b7 1 accepted, 0 rejected. One archive can fill the available gaps. Start with requested page 3.",
+    "Fetched 1 original(s). Rechecked all 3 pages.",
+    "All pages match. Waiting for human approval."
+  ],
+  "notePolicy": "clear",
+  "explanation": "Inspection request. MiniLM suggests page 3 from its caption. All pages still need verification.",
+  "receipt": null,
+  "pdf": "/desk-files/f0c9f6c6f17b4cb7b4853f8e749aa5fd/after.pdf",
+  "route": {
+    "priority": 3,
+    "priorityReason": "MiniLM matched the note to page 3.",
+    "trace": [
+      {
+        "source": "Archive 1",
+        "reason": "One archive can fill the available gaps. Start with requested page 3.",
+        "accepted": [
+          3
+        ],
+        "rejected": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Archive 1",
+        "pages": [
+          1,
+          2,
+          3
+        ]
+      }
+    ]
+  }
+}

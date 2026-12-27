@@ -1,0 +1,69 @@
+{
+  "phase": "blocked",
+  "message": "2/3 verified. Waiting for missing originals.",
+  "active": true,
+  "checks": 1,
+  "remaining": 19,
+  "run": "59fc7fddd01343a59a0f2158a34ec1d1",
+  "total": 3,
+  "matched": 2,
+  "downloaded": 2,
+  "pages": [
+    {
+      "title": "01.Table",
+      "verified": true,
+      "before": "/desk-files/59fc7fddd01343a59a0f2158a34ec1d1/b0.jpg",
+      "after": "/desk-files/59fc7fddd01343a59a0f2158a34ec1d1/a0.jpg",
+      "decision": "Approved source retained."
+    },
+    {
+      "title": "02.Portrait",
+      "verified": true,
+      "before": "/desk-files/59fc7fddd01343a59a0f2158a34ec1d1/b1.jpg",
+      "after": "/desk-files/59fc7fddd01343a59a0f2158a34ec1d1/a1.jpg",
+      "decision": "Approved source retained."
+    },
+    {
+      "title": "03.Flowers",
+      "verified": false,
+      "before": "/desk-files/59fc7fddd01343a59a0f2158a34ec1d1/b2.jpg",
+      "after": null,
+      "decision": "No approved replacement found."
+    }
+  ],
+  "events": [
+    "Reference loaded. Monitoring on the Sprite.",
+    "Initial inventory.",
+    "Archive 1 \u00b7 2 accepted, 0 rejected. One archive can fill the available gaps.",
+    "Fetched 2 original(s). Rechecked all 3 pages.",
+    "2/3 verified. Waiting for missing originals."
+  ],
+  "notePolicy": "clear",
+  "explanation": "Inspection request. MiniLM suggests page 3 from its caption. All pages still need verification.",
+  "receipt": null,
+  "pdf": null,
+  "route": {
+    "priority": 3,
+    "priorityReason": "MiniLM matched the note to page 3.",
+    "trace": [
+      {
+        "source": "Archive 1",
+        "reason": "One archive can fill the available gaps.",
+        "accepted": [
+          1,
+          2
+        ],
+        "rejected": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Archive 1",
+        "pages": [
+          1,
+          2
+        ]
+      }
+    ]
+  }
+}

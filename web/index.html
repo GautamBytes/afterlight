@@ -8,6 +8,7 @@
 <link rel="icon" href="data:,">
 <link href="/studio.css" rel="stylesheet">
 <script defer src="/studio.js"></script>
+<script defer src="/voice-note.js"></script>
 <link rel="stylesheet" href="/atelier.css">
 </head>
 <body>
@@ -64,6 +65,7 @@
    <label for="note" class="eyebrow">Client note <span class="optional">Optional</span></label>
    <textarea id="note" rows="2" maxlength="300" aria-describedby="note-hint"></textarea>
    <small id="note-hint">Notes prioritize review. Approval rules and page checks control delivery.</small>
+   <div id="voice-note"></div>
    <label id="ack" hidden><input type="checkbox" id="reviewed"> I reviewed this exact note and confirmed it permits this proof.</label><button class="primary" type="submit" id="run"><i data-icon="play"></i><span>Run recovery</span><i data-icon="right"></i></button>
    <small class="safe"><i data-icon="shield"></i> Runs on copies. Originals stay untouched.</small>
   </form>

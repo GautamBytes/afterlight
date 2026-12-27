@@ -200,10 +200,18 @@ class Desk:
             fetch_box(
                 self.sources[label],
                 archive,
-                wanted_sha1={self.record[i - 1]["boxSha1"] for i in pages},
+                wanted_sha1={
+                    self.record[i - 1]["boxSha1"]: self.record[i - 1]["sha256"]
+                    for i in pages
+                },
                 evidence=counts,
             )
             stats["downloaded"] += counts["downloaded"]
+            if counts.get("rejectedCopies") or counts.get("redundantCopies"):
+                self.update(
+                    f"{label} rejected {counts['rejectedCopies']} invalid copies and "
+                    f"skipped {counts['redundantCopies']} verified duplicates."
+                )
             return list(archive.iterdir())
 
         route = gather(self.record, self.note, available, cache, fetch)

@@ -1,4 +1,5 @@
 import base64
+import voice_note
 import hashlib
 import json
 import mimetypes
@@ -53,6 +54,8 @@ class Studio(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         if self.headers.get("Host") != f"127.0.0.1:{self.server.server_port}":
             return self.send_data({}, 403)
+        if path == "/api/voice-note":
+            return self.send_data({"enabled": not (desk or relay) and voice_note.enabled()})
         if path in ("/judge", "/judge/"):
             path = "/judge/index.html" if path.endswith("/") else path
             if path == "/judge":
@@ -61,7 +64,7 @@ class Studio(BaseHTTPRequestHandler):
                 self.end_headers()
                 return
         if re.fullmatch(
-            r"/judge/(?:index\.html|darkroom\.css|lab\.js|album\.js|CREDITS\.md|media/(?:(?:vows|display|italic|body)\.woff2|story\.mp4|uncut\.webm|receipt\.json|album\.pdf|story\.vtt))",
+            r"/judge/(?:index\.html|darkroom\.css|real\.css|real\.js|trial\.js|lab\.js|album\.js|CREDITS\.md|media/(?:(?:vows|display|italic|body)\.woff2|story\.mp4|uncut\.webm|receipt\.json|album\.pdf|story\.vtt))",
             path,
         ):
             file = BASE / path[1:]
@@ -105,6 +108,7 @@ class Studio(BaseHTTPRequestHandler):
             "/studio.css",
             "/atelier.css",
             "/studio.js",
+            "/voice-note.js",
             "/live.html",
             "/watch.html",
             "/strategy.html",
@@ -119,7 +123,7 @@ class Studio(BaseHTTPRequestHandler):
         ):
             p = BASE / "web" / (path[1:] or "index.html")
         elif re.fullmatch(
-            r"/proof/(?:Afterlight-watch[.](?:mp4|vtt)|watch/(?:reference[.]json|session/(?:album[.]pdf|recording[.]webm|(?:ready|blocked|saved)[.]png|(?:readback|saved|away|blocked|notes|timing)[.]json)))",
+            r"/proof/(?:Afterlight-watch[.](?:mp4|vtt)|watch/(?:reference[.]json|(?:session|edition8)/(?:album[.]pdf|recording[.]webm|(?:ready|blocked|saved)[.]png|(?:readback|saved|away|blocked|notes|timing)[.]json)))",
             path,
         ):
             p = BASE / path[1:]
@@ -146,6 +150,10 @@ class Studio(BaseHTTPRequestHandler):
 
     def do_POST(self):
         host = f"127.0.0.1:{self.server.server_port}"
+        if self.path == "/api/voice-note":
+            if desk or relay:
+                return self.send_data({"error": "Local studio only."}, 403)
+            return voice_note.handle(self, host)
         if (
             self.path
             not in (

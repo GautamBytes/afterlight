@@ -1,0 +1,88 @@
+{
+  "phase": "saved",
+  "message": "Saved to Box",
+  "active": false,
+  "checks": 4,
+  "remaining": 16,
+  "run": "f0c9f6c6f17b4cb7b4853f8e749aa5fd",
+  "total": 3,
+  "matched": 3,
+  "downloaded": 3,
+  "pages": [
+    {
+      "title": "01.Table",
+      "verified": true,
+      "before": "/desk-files/f0c9f6c6f17b4cb7b4853f8e749aa5fd/b0.jpg",
+      "after": "/desk-files/f0c9f6c6f17b4cb7b4853f8e749aa5fd/a0.jpg",
+      "decision": "Approved source retained."
+    },
+    {
+      "title": "02.Portrait",
+      "verified": true,
+      "before": "/desk-files/f0c9f6c6f17b4cb7b4853f8e749aa5fd/b1.jpg",
+      "after": "/desk-files/f0c9f6c6f17b4cb7b4853f8e749aa5fd/a1.jpg",
+      "decision": "Approved source retained."
+    },
+    {
+      "title": "03.Flowers",
+      "verified": true,
+      "before": "/desk-files/f0c9f6c6f17b4cb7b4853f8e749aa5fd/b2.jpg",
+      "after": "/desk-files/f0c9f6c6f17b4cb7b4853f8e749aa5fd/a2.jpg",
+      "decision": "Approved source retained."
+    }
+  ],
+  "events": [
+    "Reference loaded. Monitoring on the Sprite.",
+    "Initial inventory.",
+    "Archive 1 \u00b7 2 accepted, 0 rejected. One archive can fill the available gaps.",
+    "Fetched 2 original(s). Rechecked all 3 pages.",
+    "2/3 verified. Waiting for missing originals.",
+    "Box changed. Previous approval queue invalidated.",
+    "Archive 1 \u00b7 1 accepted, 0 rejected. One archive can fill the available gaps. Start with requested page 3.",
+    "Fetched 1 original(s). Rechecked all 3 pages.",
+    "All pages match. Waiting for human approval.",
+    "Private PDF and report verified in Box."
+  ],
+  "notePolicy": "clear",
+  "explanation": "Inspection request. MiniLM suggests page 3 from its caption. All pages still need verification.",
+  "receipt": {
+    "verified": true,
+    "files": [
+      {
+        "sha256": "81dfbdb66cc0d9172ed0e31f2d0c0a649657ddc0f34adf17901d4452262f00cf",
+        "size": 3757912,
+        "reused": false
+      },
+      {
+        "sha256": "4fe026ad1c4ef9df4744ecd495d2eb1b1702fc6af23daeaa2e114915760391ba",
+        "size": 974,
+        "reused": false
+      }
+    ]
+  },
+  "pdf": "/desk-files/f0c9f6c6f17b4cb7b4853f8e749aa5fd/after.pdf",
+  "route": {
+    "priority": 3,
+    "priorityReason": "MiniLM matched the note to page 3.",
+    "trace": [
+      {
+        "source": "Archive 1",
+        "reason": "One archive can fill the available gaps. Start with requested page 3.",
+        "accepted": [
+          3
+        ],
+        "rejected": []
+      }
+    ],
+    "sources": [
+      {
+        "name": "Archive 1",
+        "pages": [
+          1,
+          2,
+          3
+        ]
+      }
+    ]
+  }
+}

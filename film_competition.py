@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT=Path(__file__).resolve().parent
 OUT=ROOT/'proof'
-WATCH=OUT/'watch/session'
+WATCH=OUT/'watch/edition8'
 FPS=25
 BG='#2b1526'
 PAPER='#fffaf1'
@@ -24,14 +24,14 @@ CUT=[
  (14.4,'Studio',('still','fault',.64,.7)),
  (17.6,'Rehearsal',('still','compare',.22,.82)),
  (22.8,'Restored',('still','recovered',.22,.42)),
- (24.8,'Fly + Box',('fly',3.3,12.84)),
- (30.9,'Private run',('fly',16.8,22.4)),
+ (24.8,'Fly + Box',('fly',10.7,18.9)),
+ (30.9,'Private run',('fly',22.2,28.1)),
  (36.6,'Studio closed',('log',)),
- (43.8,'Review',('fly',51,56.9)),
- (50.8,'Approval / 1x',('fly',56.9,65.7)),
+ (43.8,'Review',('fly',65.4,70.35)),
+ (50.8,'Approval / 1x',('fly',70.35,79.15)),
  (59.6,'Readback',('check',)),
  (65.5,'The album',('still','recovered',.17,.46)),
- (68.9,'Afterlight',('still','cover',.12,.3)),
+ (68.9,'Build your PDF',('still','fresh',.44,.42)),
 ]
 CAPTIONS=[
  (0,"Quick!"),(.8,"Spot the mistake in this wedding album."),(3.12,"I'll give you a second."),
@@ -119,8 +119,8 @@ def render(tmp):
     assert hashlib.sha256((WATCH/'album.pdf').read_bytes()).hexdigest()==checks['pdf']['sha256']
     for f,kind in zip(saved['receipt']['files'],['pdf','json'],strict=True):
         assert not f['reused'] and checks[kind]['sha256']==f['sha256']
-    assert activity['events'][5].startswith('Fetched 1 original')
-    log=[('01   WAITING',activity['events'][3]),('02   CHANGE','A renamed original arrived in Box.'),('03   RECOVERY','1 new download. All 3 pages checked again.')]
+    assert any(event.startswith('Fetched 1 original') for event in activity['events'])
+    log=[('01   WAITING',read(WATCH/'blocked.json')['message']),('02   CHANGE','A renamed original arrived in Box.'),('03   RECOVERY','1 new download. All 3 pages checked again.')]
     report=[('01   PDF',f"{checks['pdf']['size']:,} bytes   /   exact file match"),('02   REPORT',f"{checks['json']['size']:,} bytes   /   exact file match"),('03   RENDER','All three approved pages verified.')]
     from albumcards import cards
     frames=73*FPS
